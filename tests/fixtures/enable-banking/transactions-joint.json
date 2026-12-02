@@ -1,0 +1,38 @@
+{
+  "transactions": [
+    {
+      "entry_reference": null,
+      "transaction_id": "jt-pdng-01",
+      "transaction_amount": { "currency": "EUR", "amount": "35.00" },
+      "creditor": { "name": "SUPERMARKET" },
+      "credit_debit_indicator": "DBIT",
+      "status": "PDNG",
+      "transaction_date": "2026-10-21",
+      "bank_transaction_code": { "description": "Card payment" }
+    },
+    {
+      "entry_reference": "jt-ent-02",
+      "transaction_id": "jt-tx-02",
+      "transaction_amount": { "currency": "EUR", "amount": "120.50" },
+      "creditor": { "name": "ENERGY SUPPLIER" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-10-10",
+      "value_date": "2026-10-10",
+      "remittance_information": ["DD ENERGY 0001"],
+      "bank_transaction_code": { "description": "Direct debit" }
+    },
+    {
+      "entry_reference": "jt-ent-01",
+      "transaction_id": "jt-tx-01",
+      "transaction_amount": { "currency": "EUR", "amount": "400.00" },
+      "debtor": { "name": "W EXAMPLE" },
+      "credit_debit_indicator": "CRDT",
+      "status": "BOOK",
+      "booking_date": "2026-10-02",
+      "value_date": "2026-10-02",
+      "remittance_information": ["HOUSEHOLD OCTOBER"],
+      "bank_transaction_code": { "description": "Credit transfer" }
+    }
+  ]
+}

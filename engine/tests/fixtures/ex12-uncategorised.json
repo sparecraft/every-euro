@@ -1,0 +1,24 @@
+{
+  "example": 12,
+  "title": "Uncategorised",
+  "rule": "budget-rules.md §3",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "transactions": [
+    { "ref": "unknown", "account": "Current", "date": "2027-02-15", "payee": "Unknown Merchant", "amount": "-25.00" }
+  ],
+  "expect": {
+    "months": { "2027-02": { "rta": "1520.00" }, "2027-03": { "l": "1495.00" } },
+    "categories": { "2027-02": { "Uncategorised": { "available": "-25.00" } } }
+  },
+  "steps": [
+    {
+      "title": "the row is categorised as Fun",
+      "do": [{ "op": "set_category", "ref": "unknown", "category": "Fun" }],
+      "expect": {
+        "months": { "2027-03": { "l": "1520.00" } },
+        "categories": { "2027-02": { "Fun": { "available": "75.00" }, "Uncategorised": { "available": "0.00" } } }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+// Every Euro on Cloudflare Workers (docs/self-host.md).
+// Cloudflare serves the built app in app/dist without running cloudflare/worker.ts, which runs
+// only for the daily keep-alive and for requests that match no file and are not page loads.
+// "name" must equal instance.json's workerName (scripts/instance.ts --check). Deploys come only
+// from scripts/deploy.sh (npm run deploy), release.sh and draft.sh, never from a linked repository.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "every-euro",
+  "main": "cloudflare/worker.ts",
+  // 2025-04-01 or later: page loads that match no file get index.html without running the Worker
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "app/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  // Daily at 03:41 UTC, apart from the GitHub keep-alive's 06:17, so the heartbeat rows show which ran.
+  "triggers": { "crons": ["41 3 * * *"] },
+  // No request logs: the bank callback's address carries the bank's code and state (bank-sync.md §2).
+  "observability": { "enabled": false }
+}

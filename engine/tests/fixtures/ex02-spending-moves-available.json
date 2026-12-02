@@ -1,0 +1,21 @@
+{
+  "example": 2,
+  "title": "Spending moves available, not RTA",
+  "rule": "budget-rules.md §2",
+  "extends": "ex01-single-month",
+  "today": "2027-01-31",
+  "transactions": [
+    { "account": "Current", "date": "2027-01-02", "payee": "Landlord", "amount": "-900.00", "category": "Rent" },
+    { "account": "Current", "date": "2027-01-05", "payee": "SuperValu", "amount": "-45.50", "category": "Groceries" }
+  ],
+  "expect": {
+    "months": { "2027-01": { "rta": "800.00" } },
+    "categories": {
+      "2027-01": {
+        "Groceries": { "activity": "-45.50", "available": "254.50" },
+        "Rent": { "available": "0.00" }
+      }
+    },
+    "accounts": { "Current": { "balance_budget": "1054.50" } }
+  }
+}

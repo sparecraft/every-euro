@@ -1,0 +1,71 @@
+{
+  "example": 49,
+  "title": "Quick assign: a three-month average over a month with nothing assigned (whole month)",
+  "rule": "budget-rules.md §17",
+  "extends": "fixture-a",
+  "today": "2027-04-15",
+  "transactions": [
+    { "account": "Current", "date": "2027-03-02", "payee": "Landlord", "amount": "-900.00", "category": "Rent" }
+  ],
+  "quick_assign": {
+    "month": "2027-04",
+    "amounts": {
+      "Groceries": { "assigned_last_month": "0.00", "average_assigned": "200.00", "spent_last_month": "0.00",
+                     "average_spent": "15.17" },
+      "Rent": { "assigned_last_month": "0.00", "average_assigned": "600.00", "spent_last_month": "900.00",
+                "average_spent": "600.00" },
+      "Eating Out": { "average_assigned": "16.67", "average_spent": "26.67" },
+      "Fun": { "average_assigned": "33.33", "average_spent": "0.00" },
+      "Vacation": { "assigned_last_month": "0.00", "spent_last_month": "0.00", "average_assigned": "0.00",
+                    "average_spent": "0.00" }
+    },
+    "modes": {
+      "average_assigned": { "changed": 4, "nonzero": 4, "total_before": "0.00", "total_after": "850.00", "rta_after": "670.00" },
+      "average_spent": { "changed": 3, "nonzero": 3, "total_before": "0.00", "total_after": "641.84", "rta_after": "878.16" },
+      "assigned_last_month": { "changed": 0, "nonzero": 0, "total_before": "0.00", "total_after": "0.00", "rta_after": "1520.00" },
+      "spent_last_month": { "changed": 1, "nonzero": 1, "total_before": "0.00", "total_after": "900.00", "rta_after": "620.00" },
+      "reset": { "changed": 0, "nonzero": 0, "total_before": "0.00", "total_after": "0.00", "rta_after": "1520.00" }
+    }
+  },
+  "expect": {
+    "months": { "2027-03": { "rta": "1520.00" }, "2027-04": { "rta": "1520.00" } },
+    "categories": { "2027-03": { "Rent": { "carry_in": "900.00", "assigned": "0.00", "activity": "-900.00", "available": "0.00" } } }
+  },
+  "steps": [
+    {
+      "title": "average assigned for the whole of April",
+      "do": [{ "op": "quick_assign", "month": "2027-04", "mode": "average_assigned" }],
+      "returns": [{
+        "changed": { "Groceries": ["0.00", "200.00"], "Rent": ["0.00", "600.00"], "Eating Out": ["0.00", "16.67"],
+                     "Fun": ["0.00", "33.33"] },
+        "total_before": "0.00", "total_after": "850.00"
+      }],
+      "expect": {
+        "months": { "2027-03": { "rta": "670.00", "a": "850.00" }, "2027-04": { "assigned_total": "850.00", "rta": "670.00" } },
+        "categories": {
+          "2027-04": {
+            "Groceries": { "assigned": "200.00" }, "Rent": { "assigned": "600.00" }, "Eating Out": { "assigned": "16.67" },
+            "Fun": { "assigned": "33.33" }, "Vacation": { "assigned": "0.00" }, "Household Plan": { "assigned": "0.00" }
+          }
+        }
+      }
+    },
+    {
+      "title": "then average spent for the whole of April",
+      "do": [{ "op": "quick_assign", "month": "2027-04", "mode": "average_spent" }],
+      "returns": [{
+        "changed": { "Groceries": ["200.00", "15.17"], "Eating Out": ["16.67", "26.67"], "Fun": ["33.33", "0.00"] },
+        "total_before": "850.00", "total_after": "641.84"
+      }],
+      "expect": {
+        "months": { "2027-04": { "assigned_total": "641.84", "rta": "878.16" } },
+        "categories": {
+          "2027-04": {
+            "Groceries": { "assigned": "15.17" }, "Rent": { "assigned": "600.00" }, "Eating Out": { "assigned": "26.67" },
+            "Fun": { "assigned": "0.00" }
+          }
+        }
+      }
+    }
+  ]
+}

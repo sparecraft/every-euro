@@ -1,0 +1,7 @@
+{
+  "balances": [
+    { "name": "Available", "balance_amount": { "currency": "EUR", "amount": "3011.40" }, "balance_type": "CLAV", "reference_date": "2026-10-21" },
+    { "name": "Interim booked", "balance_amount": { "currency": "EUR", "amount": "3045.90" }, "balance_type": "ITBD", "reference_date": "2026-10-21" },
+    { "name": "Closing booked", "balance_amount": { "currency": "EUR", "amount": "3045.90" }, "balance_type": "CLBD", "reference_date": "2026-10-21" }
+  ]
+}

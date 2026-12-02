@@ -1,0 +1,14 @@
+{
+  "example": 11,
+  "title": "Refund",
+  "rule": "budget-rules.md §3",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "transactions": [
+    { "account": "Current", "date": "2027-02-12", "payee": "SuperValu", "amount": "12.00", "category": "Groceries" }
+  ],
+  "expect": {
+    "months": { "2027-02": { "rta": "1520.00" } },
+    "categories": { "2027-02": { "Groceries": { "activity": "12.00", "available": "566.50" } } }
+  }
+}

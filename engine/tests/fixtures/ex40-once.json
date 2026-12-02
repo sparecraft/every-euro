@@ -1,0 +1,37 @@
+{
+  "example": 40,
+  "title": "By-date target, once",
+  "rule": "budget-rules.md §13",
+  "today": "2027-02-15",
+  "categories": ["Wedding"],
+  "targets": [{ "category": "Wedding", "type": "spending_by_date", "amount": "2000.00", "mode": "set_aside",
+                "due_month": "2027-06", "repeat": "once", "created_month": "2027-01" }],
+  "assignments": [
+    { "month": "2027-01", "category": "Wedding", "amount": "400.00" },
+    { "month": "2027-02", "category": "Wedding", "amount": "320.00" }
+  ],
+  "expect": {
+    "categories": {
+      "2027-02": { "Wedding": { "months_left": 5, "funded": "400.00", "needed": "320.00", "state": "funded", "progress": 36 } }
+    }
+  },
+  "steps": [
+    {
+      "title": "in July with 2,000.00 assigned in total",
+      "today": "2027-07-15",
+      "do": [
+        { "op": "assign", "category": "Wedding", "month": "2027-03", "amount": "320.00" },
+        { "op": "assign", "category": "Wedding", "month": "2027-04", "amount": "320.00" },
+        { "op": "assign", "category": "Wedding", "month": "2027-05", "amount": "320.00" },
+        { "op": "assign", "category": "Wedding", "month": "2027-06", "amount": "320.00" }
+      ],
+      "expect": { "categories": { "2027-07": { "Wedding": { "funded": "2000.00", "state": "complete" } } } }
+    },
+    {
+      "title": "in July with 1,800.00 assigned in total",
+      "do": [{ "op": "assign", "category": "Wedding", "month": "2027-06", "amount": "120.00" }],
+      "expect": { "categories": { "2027-07": { "Wedding": { "state": "overdue", "needed": "0.00", "underfunded": "0.00", "funded": "1800.00",
+                                                         "progress": 90 } } } }
+    }
+  ]
+}

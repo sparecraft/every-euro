@@ -1,0 +1,6 @@
+{
+  "balances": [
+    { "name": "Expected", "balance_amount": { "currency": "EUR", "amount": "1244.50" }, "balance_type": "XPCD", "reference_date": "2026-10-21" },
+    { "name": "Available", "balance_amount": { "currency": "EUR", "amount": "1209.50" }, "balance_type": "CLAV", "last_change_date_time": "2026-10-21T18:30:00Z" }
+  ]
+}

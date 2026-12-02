@@ -1,0 +1,25 @@
+{
+  "example": 51,
+  "title": "Ending a transfer the bank confirmed on one side",
+  "rule": "budget-rules.md §5",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "transfers": [{ "ref": "t", "date": "2027-02-03", "from": "Current", "to": "Savings", "amount": "500.00", "bank": ["from"] }],
+  "steps": [
+    {
+      "title": "end the transfer from the bank's side and categorise it Fun",
+      "do": [{ "op": "end_transfer", "ref": "t.from", "category": "Fun" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "1520.00" } },
+        "categories": {
+          "2027-02": {
+            "Fun": { "activity": "-500.00", "available": "-400.00" },
+            "Uncategorised": { "activity": "0.00", "available": "0.00" }
+          }
+        },
+        "accounts": { "Current": { "balance_budget": "2574.50" }, "Savings": { "balance_budget": "0.00" } },
+        "rows": { "t.from": { "deleted": false, "category": "Fun" }, "t.to": { "deleted": true } }
+      }
+    }
+  ]
+}

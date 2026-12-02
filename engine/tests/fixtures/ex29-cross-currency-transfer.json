@@ -1,0 +1,17 @@
+{
+  "example": 29,
+  "title": "Cross-currency transfer",
+  "rule": "budget-rules.md §12",
+  "extends": "ex28-usd-start-and-spending",
+  "today": "2027-02-15",
+  "transfers": [
+    { "ref": "x", "date": "2027-02-10", "from": "USD Pocket", "to": "Current", "amount": "1080.00", "to_amount": "1000.00" }
+  ],
+  "expect": {
+    "rows": {
+      "x.from": { "amount": "-1080.00", "amount_budget": "-1000.00", "fx_rate": "1.0800" },
+      "x.to": { "amount": "1000.00", "amount_budget": "1000.00", "fx_rate": null }
+    },
+    "months": { "2027-02": { "activity_total": "-50.00", "rta": "1904.76" } }
+  }
+}

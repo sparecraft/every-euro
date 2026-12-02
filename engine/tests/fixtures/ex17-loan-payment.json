@@ -1,0 +1,21 @@
+{
+  "example": 17,
+  "title": "Loan payment",
+  "rule": "budget-rules.md §5",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "accounts": [{ "name": "Mortgage", "kind": "loan", "on_budget": false, "opened_on": "2027-01-01" }],
+  "transactions": [
+    { "account": "Mortgage", "date": "2027-01-01", "payee": "Starting Balance", "amount": "-150000.00",
+      "kind": "starting_balance" }
+  ],
+  "assignments": [{ "month": "2027-02", "category": "Housing", "amount": "800.00" }],
+  "transfers": [
+    { "ref": "payment", "date": "2027-02-01", "from": "Current", "to": "Mortgage", "amount": "800.00", "category": "Housing" }
+  ],
+  "expect": {
+    "months": { "2027-02": { "rta": "720.00" } },
+    "categories": { "2027-02": { "Housing": { "activity": "-800.00", "available": "0.00" } } },
+    "accounts": { "Mortgage": { "balance_budget": "-149200.00" } }
+  }
+}

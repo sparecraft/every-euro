@@ -1,0 +1,36 @@
+{
+  "transactions": [
+    {
+      "entry_reference": null,
+      "transaction_id": "atm-fee-0002",
+      "transaction_amount": { "currency": "EUR", "amount": "2.00" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-09-30",
+      "remittance_information": ["ATM FEE"],
+      "bank_transaction_code": { "description": "Fee" }
+    },
+    {
+      "entry_reference": "rv-ent-0901",
+      "transaction_id": "rv-tx-a-0901",
+      "transaction_amount": { "currency": "EUR", "amount": "100.00" },
+      "debtor": { "name": "A FRIEND" },
+      "credit_debit_indicator": "CRDT",
+      "status": "BOOK",
+      "booking_date": "2026-06-15",
+      "value_date": "2026-06-15",
+      "remittance_information": ["CONCERT TICKETS"],
+      "bank_transaction_code": { "description": "Credit transfer" }
+    },
+    {
+      "entry_reference": "rv-ent-0902",
+      "transaction_id": "rv-tx-a-0902",
+      "transaction_amount": { "currency": "EUR", "amount": "15.00" },
+      "creditor": { "name": "CANCELLED SHOP" },
+      "credit_debit_indicator": "DBIT",
+      "status": "CNCL",
+      "booking_date": "2026-06-10",
+      "bank_transaction_code": { "description": "Card payment" }
+    }
+  ]
+}

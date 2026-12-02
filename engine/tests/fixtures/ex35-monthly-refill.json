@@ -1,0 +1,41 @@
+{
+  "example": 35,
+  "title": "Monthly refill target",
+  "rule": "budget-rules.md §13",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "targets": [{ "category": "Fun", "type": "spending_monthly", "amount": "100.00", "mode": "refill", "created_month": "2027-01" }],
+  "expect": {
+    "categories": {
+      "2027-02": { "Fun": { "carry_in": "0.00", "assigned": "100.00", "needed": "100.00", "state": "funded" } }
+    }
+  },
+  "steps": [
+    {
+      "title": "2027-02-20 spending -35.00 Fun, viewed in March",
+      "today": "2027-03-15",
+      "do": [{ "op": "add", "transactions": [
+        { "account": "Current", "date": "2027-02-20", "payee": "Cinema", "amount": "-35.00", "category": "Fun" }] }],
+      "expect": {
+        "categories": {
+          "2027-03": { "Fun": { "carry_in": "65.00", "assigned": "0.00", "needed": "35.00", "underfunded": "35.00",
+                                "progress": 65 } }
+        }
+      }
+    },
+    {
+      "title": "carry-in above the target and money moved out, viewed in April",
+      "today": "2027-04-15",
+      "do": [
+        { "op": "assign", "category": "Fun", "month": "2027-03", "amount": "100.00" },
+        { "op": "assign", "category": "Fun", "month": "2027-04", "amount": "-80.00" }
+      ],
+      "expect": {
+        "categories": {
+          "2027-04": { "Fun": { "carry_in": "165.00", "assigned": "-80.00", "needed": "0.00", "underfunded": "15.00",
+                                "progress": 85, "state": "underfunded" } }
+        }
+      }
+    }
+  ]
+}

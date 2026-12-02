@@ -1,0 +1,26 @@
+{
+  "name": "every-euro",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "description": "Every Euro: engine tests (PGlite), the Cloudflare Worker, instance.json and repo checks. The app lives in app/.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:console": "scripts/check-console.sh",
+    "check:sanitised": "scripts/check-sanitised.sh",
+    "setup": "node scripts/setup.ts",
+    "deploy": "scripts/deploy.sh"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.6",
+    "pg": "8.23.1",
+    "supabase": "2.122.1",
+    "vite": "8.3.4",
+    "vitest": "5.0.3",
+    "wrangler": "4.149.0"
+  }
+}

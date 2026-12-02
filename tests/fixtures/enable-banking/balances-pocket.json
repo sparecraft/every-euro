@@ -1,0 +1,5 @@
+{
+  "balances": [
+    { "name": "Available", "balance_amount": { "currency": "EUR", "amount": "250.00" }, "balance_type": "CLAV", "last_change_date_time": "2026-10-21T18:30:00Z" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "example": 9,
+  "title": "Reduced and negative assignments; nothing is clamped",
+  "rule": "budget-rules.md §2",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "steps": [
+    {
+      "title": "(a) Feb Fun changed to 40.00",
+      "do": [{ "op": "assign", "category": "Fun", "month": "2027-02", "amount": "40.00" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "1580.00" } },
+        "categories": { "2027-02": { "Fun": { "available": "40.00" } } }
+      }
+    },
+    {
+      "title": "(b) Fixture A with Feb Rent changed to -100.00",
+      "do": [
+        { "op": "assign", "category": "Fun", "month": "2027-02", "amount": "100.00" },
+        { "op": "assign", "category": "Rent", "month": "2027-02", "amount": "-100.00" }
+      ],
+      "expect": {
+        "months": {
+          "2027-02": { "assigned_total": "300.00", "rta": "2520.00" },
+          "2027-03": { "l": "2420.00" }
+        },
+        "categories": { "2027-02": { "Rent": { "available": "-100.00" } } }
+      }
+    }
+  ]
+}

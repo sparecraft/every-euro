@@ -1,0 +1,25 @@
+{
+  "example": 25,
+  "title": "Hidden, then deleted",
+  "rule": "budget-rules.md §10",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "steps": [
+    {
+      "title": "Fun hidden on 2027-02-10",
+      "do": [{ "op": "hide_category", "category": "Fun" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "1520.00" } },
+        "categories": { "2027-02": { "Fun": { "available": "100.00" } } }
+      }
+    },
+    {
+      "title": "Fun deleted with Groceries chosen",
+      "do": [{ "op": "delete_category", "category": "Fun", "into": "Groceries" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "1520.00" } },
+        "categories": { "2027-02": { "Groceries": { "assigned": "400.00", "available": "654.50" }, "Fun": null } }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "example": 53,
+  "title": "A refill target in the months ahead",
+  "rule": "budget-rules.md §13 Future months",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "categories": ["Family"],
+  "transactions": [
+    { "account": "Current", "date": "2027-01-10", "payee": "Dad", "amount": "-260.00", "category": "Family" }
+  ],
+  "assignments": [
+    { "month": "2027-01", "category": "Family", "amount": "270.00" },
+    { "month": "2027-02", "category": "Family", "amount": "270.00" }
+  ],
+  "targets": [{ "category": "Family", "type": "spending_monthly", "amount": "270.00", "mode": "refill", "created_month": "2027-01" }],
+  "expect": {
+    "months": { "2027-02": { "l": "980.00", "rta": "980.00" } },
+    "categories": {
+      "2027-01": { "Family": { "carry_in": "0.00", "assigned": "270.00", "activity": "-260.00", "available": "10.00",
+                               "needed": "270.00", "underfunded": "0.00", "progress": 100, "state": "funded" } },
+      "2027-02": { "Family": { "carry_in": "10.00", "assigned": "270.00", "available": "280.00", "funded": "10.00",
+                               "needed": "260.00", "underfunded": "0.00", "progress": 100, "state": "funded" } },
+      "2027-03": { "Family": { "carry_in": "280.00", "assigned": "0.00", "available": "280.00", "funded": "0.00",
+                               "needed": "270.00", "underfunded": "270.00", "progress": 0, "state": "underfunded",
+                               "target_amount": "270.00" } },
+      "2027-04": { "Family": { "carry_in": "280.00", "funded": "0.00", "needed": "270.00", "underfunded": "270.00",
+                               "progress": 0, "state": "underfunded" } }
+    }
+  },
+  "steps": [
+    {
+      "title": "March pre-assigned 270.00",
+      "do": [{ "op": "assign", "category": "Family", "month": "2027-03", "amount": "270.00" }],
+      "expect": {
+        "months": { "2027-02": { "a": "270.00", "rta": "710.00" }, "2027-03": { "rta": "710.00" } },
+        "categories": {
+          "2027-03": { "Family": { "carry_in": "280.00", "assigned": "270.00", "available": "550.00", "funded": "0.00",
+                                   "needed": "270.00", "underfunded": "0.00", "progress": 100, "state": "funded" } },
+          "2027-04": { "Family": { "carry_in": "550.00", "funded": "0.00", "needed": "270.00", "underfunded": "270.00",
+                                   "progress": 0, "state": "underfunded" } }
+        }
+      }
+    },
+    {
+      "title": "viewed in March: March is the current month and its carry-in counts",
+      "today": "2027-03-15",
+      "do": [],
+      "expect": {
+        "categories": {
+          "2027-02": { "Family": { "funded": "10.00", "needed": "260.00", "underfunded": "0.00", "state": "funded" } },
+          "2027-03": { "Family": { "carry_in": "280.00", "funded": "280.00", "needed": "0.00", "underfunded": "0.00",
+                                   "progress": 100, "state": "funded" } },
+          "2027-04": { "Family": { "funded": "0.00", "needed": "270.00", "underfunded": "270.00", "progress": 0,
+                                   "state": "underfunded" } }
+        }
+      }
+    }
+  ]
+}

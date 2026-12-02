@@ -1,0 +1,1 @@
+{ "code": 404, "message": "Session does not exist", "error": "SESSION_DOES_NOT_EXIST", "detail": null }

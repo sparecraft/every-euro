@@ -1,0 +1,13 @@
+{
+  "example": 14,
+  "title": "Transfer on-budget to on-budget",
+  "rule": "budget-rules.md §5",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "transfers": [{ "ref": "t", "date": "2027-02-03", "from": "Current", "to": "Savings", "amount": "500.00" }],
+  "expect": {
+    "months": { "2027-02": { "activity_total": "0.00", "rta": "1520.00" } },
+    "categories": { "2027-02": { "Uncategorised": { "activity": "0.00", "available": "0.00" } } },
+    "accounts": { "Current": { "balance_budget": "2574.50" }, "Savings": { "balance_budget": "500.00" } }
+  }
+}

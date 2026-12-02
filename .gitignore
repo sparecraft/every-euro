@@ -1,0 +1,48 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+supabase/.temp/
+
+# Real financial data never goes in the repo
+data/
+exports/
+*.csv
+!tests/fixtures/**/*.csv
+*.ofx
+*.qif
+*.qfx
+*.xls
+*.xlsx
+/*.sql
+/*.json.gz
+
+# Tooling
+node_modules/
+dist/
+.DS_Store
+
+# Backups and local tool state
+backups/
+*.dump
+*.sql.gz
+.claude/settings.local.json
+supabase/.env.secrets
+
+# Setup CLI inputs and outputs (SETUP.md): the household's names, addresses and first passwords
+setup.local.json
+setup.credentials.local.txt
+instance.local.json
+scripts/check-sanitised.tokens.local.json
+scripts/migrate-ynab/.env
+!.env.example
+
+# Build and test output
+app/dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Cloudflare Wrangler local state and local secrets
+.wrangler/
+.dev.vars*

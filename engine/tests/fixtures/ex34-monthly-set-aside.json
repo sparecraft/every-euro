@@ -1,0 +1,25 @@
+{
+  "example": 34,
+  "title": "Monthly set-aside target",
+  "rule": "budget-rules.md §13",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "targets": [{ "category": "Groceries", "type": "spending_monthly", "amount": "300.00", "mode": "set_aside", "created_month": "2027-01" }],
+  "expect": {
+    "categories": {
+      "2027-02": {
+        "Groceries": { "carry_in": "254.50", "assigned": "300.00", "needed": "300.00", "underfunded": "0.00",
+                       "progress": 100, "state": "funded" }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": "with Feb assigned 200.00",
+      "do": [{ "op": "assign", "category": "Groceries", "month": "2027-02", "amount": "200.00" }],
+      "expect": {
+        "categories": { "2027-02": { "Groceries": { "underfunded": "100.00", "progress": 66, "state": "underfunded" } } }
+      }
+    }
+  ]
+}

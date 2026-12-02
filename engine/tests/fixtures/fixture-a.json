@@ -1,0 +1,30 @@
+{
+  "title": "Fixture A (budget-rules.md §2), extended by most examples",
+  "rule": "budget-rules.md §2 Fixture A",
+  "today": "2027-02-15",
+  "accounts": [
+    { "name": "Current", "kind": "checking", "on_budget": true, "opened_on": "2027-01-01" },
+    { "name": "Savings", "kind": "savings", "on_budget": true, "opened_on": "2027-01-01" },
+    { "name": "Cash", "kind": "cash", "on_budget": true, "opened_on": "2027-01-01" },
+    { "name": "Brokerage", "kind": "investment", "on_budget": false, "opened_on": "2027-01-01" }
+  ],
+  "categories": ["Groceries", "Rent", "Eating Out", "Fun", "Investing", "Housing", "Vacation", "Food Delivery",
+                 "Car Insurance", "Household Plan"],
+  "transactions": [
+    { "ref": "start", "account": "Current", "date": "2027-01-01", "payee": "Starting Balance", "amount": "2000.00",
+      "category": "Inflow: Ready to Assign", "kind": "starting_balance" },
+    { "ref": "landlord", "account": "Current", "date": "2027-01-02", "payee": "Landlord", "amount": "-900.00", "category": "Rent" },
+    { "ref": "supervalu", "account": "Current", "date": "2027-01-05", "payee": "SuperValu", "amount": "-45.50", "category": "Groceries" },
+    { "ref": "restaurant", "account": "Current", "date": "2027-01-20", "payee": "Restaurant", "amount": "-80.00", "category": "Eating Out" },
+    { "ref": "salary", "account": "Current", "date": "2027-02-01", "payee": "Salary", "amount": "2100.00",
+      "category": "Inflow: Ready to Assign" }
+  ],
+  "assignments": [
+    { "month": "2027-01", "category": "Groceries", "amount": "300.00" },
+    { "month": "2027-01", "category": "Rent", "amount": "900.00" },
+    { "month": "2027-01", "category": "Eating Out", "amount": "50.00" },
+    { "month": "2027-02", "category": "Groceries", "amount": "300.00" },
+    { "month": "2027-02", "category": "Rent", "amount": "900.00" },
+    { "month": "2027-02", "category": "Fun", "amount": "100.00" }
+  ]
+}

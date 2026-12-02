@@ -1,0 +1,40 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "rv-ent-1003",
+      "transaction_id": "rv-tx-b-1003",
+      "transaction_amount": { "currency": "EUR", "amount": "12.00" },
+      "creditor": { "name": "STREAMFLIX" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-10-15",
+      "value_date": "2026-10-15",
+      "remittance_information": ["STREAMFLIX MONTHLY"],
+      "bank_transaction_code": { "description": "Card payment" }
+    },
+    {
+      "entry_reference": "rv-ent-1004",
+      "transaction_id": "rv-tx-a-1004",
+      "transaction_amount": { "currency": "EUR", "amount": "850.00" },
+      "creditor": { "name": "EXAMPLE LETTINGS" },
+      "creditor_account": { "iban": "IE00MOCK99000000000098" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-10-01",
+      "value_date": "2026-10-01",
+      "remittance_information": ["RENT OCTOBER"],
+      "bank_transaction_code": { "description": "Standing order" }
+    },
+    {
+      "entry_reference": null,
+      "transaction_id": "atm-fee-0001",
+      "transaction_amount": { "currency": "EUR", "amount": "2.00" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-09-30",
+      "remittance_information": ["ATM FEE"],
+      "bank_transaction_code": { "description": "Fee" }
+    }
+  ],
+  "continuation_key": "ck-current-page-3"
+}

@@ -1,0 +1,9 @@
+{
+  "appName": "Every Euro",
+  "appOrigin": "https://every-euro.choose-a-subdomain.workers.dev",
+  "formerOrigins": [],
+  "supabaseUrl": "https://your-project-ref.supabase.co",
+  "supabasePublishableKey": "sb_publishable_placeholder",
+  "workerName": "every-euro",
+  "contactEmail": "CONTACT_EMAIL"
+}

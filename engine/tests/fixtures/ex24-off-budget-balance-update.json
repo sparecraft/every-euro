@@ -1,0 +1,18 @@
+{
+  "example": 24,
+  "title": "Off-budget balance update (write path)",
+  "rule": "budget-rules.md §9",
+  "extends": "ex15-on-budget-to-off-budget",
+  "today": "2027-02-15",
+  "steps": [
+    {
+      "title": "the user enters 215.30 for Brokerage",
+      "do": [{ "op": "set_balance", "account": "Brokerage", "balance": "215.30", "ref": "adjustment" }],
+      "expect": {
+        "rows": { "adjustment": { "date": "2027-02-15", "amount": "15.30", "category": null, "kind": "balance_adjustment" } },
+        "accounts": { "Brokerage": { "balance_budget": "215.30" } },
+        "months": { "2027-02": { "income": "2100.00", "activity_total": "-200.00", "rta": "1320.00" } }
+      }
+    }
+  ]
+}

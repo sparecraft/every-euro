@@ -1,0 +1,15 @@
+{
+  "example": 6,
+  "title": "Assigning ahead",
+  "rule": "budget-rules.md §2",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "assignments": [{ "month": "2027-03", "category": "Rent", "amount": "900.00" }],
+  "expect": {
+    "months": {
+      "2027-01": { "rta": "0.00" },
+      "2027-02": { "a": "900.00", "rta": "620.00" },
+      "2027-03": { "l": "620.00", "rta": "620.00" }
+    }
+  }
+}

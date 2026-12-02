@@ -1,0 +1,58 @@
+{
+  "aspsps": [
+    {
+      "name": "AIB",
+      "country": "IE",
+      "psu_types": ["personal", "business"],
+      "auth_methods": [{ "name": "redirect", "psu_type": "personal", "approach": "REDIRECT", "hidden_method": false }],
+      "maximum_consent_validity": 15552000,
+      "beta": false,
+      "required_psu_headers": []
+    },
+    {
+      "name": "Bank of Ireland",
+      "country": "IE",
+      "psu_types": ["personal", "business"],
+      "auth_methods": [{ "name": "redirect", "psu_type": "personal", "approach": "REDIRECT", "hidden_method": false }],
+      "maximum_consent_validity": 15552000,
+      "beta": false,
+      "required_psu_headers": []
+    },
+    {
+      "name": "PTSB",
+      "country": "IE",
+      "psu_types": ["personal"],
+      "auth_methods": [{ "name": "redirect", "psu_type": "personal", "approach": "REDIRECT", "hidden_method": false }],
+      "maximum_consent_validity": 7776000,
+      "beta": false,
+      "required_psu_headers": []
+    },
+    {
+      "name": "Revolut",
+      "country": "LT",
+      "psu_types": ["personal", "business"],
+      "auth_methods": [{ "name": "redirect", "psu_type": "personal", "approach": "REDIRECT", "hidden_method": false }],
+      "maximum_consent_validity": 15552000,
+      "beta": false,
+      "required_psu_headers": []
+    },
+    {
+      "name": "Swedbank",
+      "country": "LT",
+      "psu_types": ["personal"],
+      "auth_methods": [{ "name": "redirect", "psu_type": "personal", "approach": "REDIRECT", "hidden_method": false }],
+      "maximum_consent_validity": 15552000,
+      "beta": false,
+      "required_psu_headers": []
+    },
+    {
+      "name": "Nordea",
+      "country": "FI",
+      "psu_types": ["personal", "business"],
+      "auth_methods": [{ "name": "redirect", "psu_type": "personal", "approach": "REDIRECT", "hidden_method": false }],
+      "maximum_consent_validity": 15552000,
+      "beta": false,
+      "required_psu_headers": []
+    }
+  ]
+}

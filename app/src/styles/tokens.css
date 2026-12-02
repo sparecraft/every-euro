@@ -1,0 +1,170 @@
+/*
+ * Every Euro's design tokens: the one place colours, type, radii, shadows and motion are defined.
+ * Every screen uses these through Tailwind utilities (bg-surface, text-ink-2, rounded-card,
+ * text-body, shadow-card, font-display …); no component picks its own hex value.
+ *
+ * Calm and neutral, one accent (cobalt) used sparingly for the primary action, the active tab and
+ * focus. Money has its own colours with fixed meanings: positive (inflows, money available),
+ * negative (overspent, over-assigned), caution (underfunded), muted (zero). Light by default,
+ * dark through prefers-color-scheme. System fonts only (the CSP allows no font files): the
+ * rounded system face for figures, the system UI face for text, and the system's colour emoji
+ * last in both, so category names that start with an emoji (from YNAB) render as emoji.
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-display: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* surfaces */
+  --color-canvas: #f2f3f6;
+  --color-surface: #ffffff;
+  --color-sunken: #f6f7f9;
+  --color-line: #e3e5ea;
+  --color-line-strong: #cfd3da;
+  --color-overlay: rgb(12 14 20 / 0.38);
+
+  /* text */
+  --color-ink: #121418;
+  --color-ink-2: #545a65;
+  --color-muted: #8a909b;
+
+  /* the accent */
+  --color-accent: #3b5bdb;
+  --color-accent-hover: #2f4cc4;
+  --color-accent-soft: #ebefff;
+  --color-accent-ink: #2d48b8;
+  --color-on-accent: #ffffff;
+
+  /* money and state */
+  --color-positive: #11804a;
+  --color-positive-soft: #e3f4ea;
+  --color-negative: #cc3329;
+  --color-negative-soft: #fdebe9;
+  --color-caution: #9a5a00;
+  --color-caution-soft: #fff2db;
+  --color-caution-bar: #e8a33d;
+
+  /* charts (Reports): seven categorical colours in a fixed order, the first the accent's cobalt, and
+     Other's grey. A group or category keeps its colour across the reports (reports/model.ts). The
+     order was checked for colour-blind separation and contrast on both surfaces; amounts and names
+     always sit beside the marks in ink, never in these colours. */
+  --color-chart-1: #3b5bdb;
+  --color-chart-2: #eb6834;
+  --color-chart-3: #1baf7a;
+  --color-chart-4: #eda100;
+  --color-chart-5: #e87ba4;
+  --color-chart-6: #7c5ad6;
+  --color-chart-7: #86962e;
+  --color-chart-other: #b3b8c1;
+
+  /* type scale: caption 12, footnote 13, body 15, callout 16 (inputs: no zoom on iOS), headline 17,
+     title 20, large 28, hero 40 */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-footnote: 0.8125rem;
+  --text-footnote--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-callout: 1rem;
+  --text-callout--line-height: 1.375rem;
+  --text-headline: 1.0625rem;
+  --text-headline--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.625rem;
+  --text-large: 1.75rem;
+  --text-large--line-height: 2.125rem;
+  --text-hero: 2.5rem;
+  --text-hero--line-height: 2.875rem;
+
+  /* radii: controls 10, cards 14, sheets 20 */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-sheet: 20px;
+
+  --shadow-card: 0 1px 2px rgb(16 20 28 / 0.05), 0 0 0 1px rgb(16 20 28 / 0.035);
+  --shadow-float: 0 18px 40px -12px rgb(16 20 28 / 0.28), 0 2px 8px rgb(16 20 28 / 0.08);
+  --shadow-bar: 0 -1px 0 rgb(16 20 28 / 0.06);
+
+  /* motion: short and soft, never bouncy */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-up: sheet-up 260ms var(--ease-soft);
+  --animate-sheet-left: sheet-left 240ms var(--ease-soft);
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-rise: rise 220ms var(--ease-soft);
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes sheet-up {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes sheet-left {
+    from { transform: translateX(32px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { transform: translateY(6px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+/* What the charts' roles are drawn in, by meaning: money in is the positive green, money owed the
+   negative red, spending and assets the first chart colour, the net worth line ink. */
+@theme inline {
+  --color-chart-income: var(--color-positive);
+  --color-chart-spend: var(--color-chart-1);
+  --color-chart-asset: var(--color-chart-1);
+  --color-chart-debt: var(--color-negative);
+  --color-chart-net: var(--color-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0b0c0f;
+    --color-surface: #16181c;
+    --color-sunken: #1d2025;
+    --color-line: #2a2d34;
+    --color-line-strong: #3a3e47;
+    --color-overlay: rgb(0 0 0 / 0.55);
+
+    --color-ink: #f0f1f4;
+    --color-ink-2: #a8adb7;
+    --color-muted: #6f7581;
+
+    --color-accent: #7d95ff;
+    --color-accent-hover: #93a7ff;
+    --color-accent-soft: #1a2142;
+    --color-accent-ink: #a3b4ff;
+    --color-on-accent: #0b0f22;
+
+    --color-positive: #43cf88;
+    --color-positive-soft: #0f2a1d;
+    --color-negative: #ff7468;
+    --color-negative-soft: #361511;
+    --color-caution: #f3b452;
+    --color-caution-soft: #30230f;
+    --color-caution-bar: #d4952f;
+
+    --color-chart-1: #5c7cfa;
+    --color-chart-2: #d95926;
+    --color-chart-3: #199e70;
+    --color-chart-4: #c98500;
+    --color-chart-5: #d55181;
+    --color-chart-6: #9085e9;
+    --color-chart-7: #8d9a2c;
+    --color-chart-other: #4c515b;
+
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.05);
+    --shadow-float: 0 18px 48px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-bar: 0 -1px 0 rgb(255 255 255 / 0.06);
+  }
+}

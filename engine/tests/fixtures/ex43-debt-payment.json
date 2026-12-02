@@ -1,0 +1,27 @@
+{
+  "example": 43,
+  "title": "Debt payment target",
+  "rule": "budget-rules.md §13",
+  "extends": "ex17-loan-payment",
+  "today": "2027-02-15",
+  "targets": [{ "category": "Housing", "type": "spending_monthly", "amount": "800.00", "mode": "set_aside",
+                "linked_account": "Mortgage", "created_month": "2027-01" }],
+  "expect": {
+    "categories": {
+      "2027-02": { "Housing": { "assigned": "800.00", "activity": "-800.00", "needed": "800.00", "underfunded": "0.00",
+                                "progress": 100, "state": "funded" } }
+    }
+  },
+  "steps": [
+    {
+      "title": "with 500.00",
+      "do": [{ "op": "assign", "category": "Housing", "month": "2027-02", "amount": "500.00" }],
+      "expect": { "categories": { "2027-02": { "Housing": { "underfunded": "300.00", "progress": 62 } } } }
+    },
+    {
+      "title": "with -80.00",
+      "do": [{ "op": "assign", "category": "Housing", "month": "2027-02", "amount": "-80.00" }],
+      "expect": { "categories": { "2027-02": { "Housing": { "underfunded": "880.00", "progress": 0 } } } }
+    }
+  ]
+}

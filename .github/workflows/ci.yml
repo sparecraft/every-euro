@@ -1,0 +1,97 @@
+# Tests, privilege checks, the zero-leak gate and the app build on every push and pull request
+# (AGENTS.md Conventions). A failing engine example blocks the merge. Deploys never run here.
+name: CI
+
+on:
+  push:
+    branches: [main, 'm*/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history, so the zero-leak gate can scan every past commit too
+          fetch-depth: 0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            app/package-lock.json
+
+      - name: Install test tooling
+        run: npm ci
+
+      # Every migration in PGlite, then the engine examples and the privilege, RLS and
+      # heartbeat checks, plus unit tests for the Cloudflare Worker, instance.json and the Edge
+      # Function logger.
+      - name: Engine, privilege and function tests
+        run: npm test
+
+      # instance.json's copies (the Edge Functions' module, config.toml, wrangler.jsonc, the legal
+      # pages) agree with it (docs/self-host.md §1). The template keeps its placeholders; a fork
+      # that deploys from main can require real values by setting the repository variable
+      # REQUIRE_DEPLOYABLE_INSTANCE to true.
+      - name: instance.json and its copies agree
+        run: node scripts/instance.ts --check
+
+      - name: instance.json holds real values (forks that opt in)
+        if: vars.REQUIRE_DEPLOYABLE_INSTANCE == 'true' && (github.ref == 'refs/heads/main' || github.base_ref == 'main')
+        run: node scripts/instance.ts --deployable
+
+      # No personal names, home paths, real keys or project addresses (scripts/check-sanitised.sh)
+      - name: Zero-leak gate
+        run: scripts/check-sanitised.sh
+
+      - name: Zero-leak gate on every commit
+        run: scripts/check-sanitised.sh --history
+
+      - name: No console calls in Edge Functions outside _shared/log.ts
+        run: scripts/check-console.sh
+
+      # The agent roles' password scripts and the deploy scripts (shellcheck is on the runner image)
+      - name: Shellcheck the password and deploy scripts
+        run: |
+          command -v shellcheck >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q shellcheck; }
+          shellcheck scripts/claude-role-password.sh scripts/claude-role-secret.sh scripts/setup-secrets.sh scripts/with-setup-env.sh scripts/check-sanitised.sh
+          shellcheck -x scripts/release.sh scripts/draft.sh scripts/deploy.sh scripts/lib/deploy-common.sh
+
+      - name: Install app dependencies
+        run: npm ci
+        working-directory: app
+
+      # Budget screen, register and auth flow against a mocked Supabase client (jsdom).
+      - name: App tests
+        run: npm test
+        working-directory: app
+
+      - name: Type-check and build the app
+        run: npm run build
+        working-directory: app
+
+      - name: Build output has the app, both legal pages and the headers
+        run: |
+          for f in index.html privacy.html terms.html sw.js _headers; do
+            test -f "app/dist/$f" || { echo "::error::app/dist/$f is missing"; exit 1; }
+          done
+
+      # Bundles the Worker with the built app and checks wrangler.jsonc; uploads nothing.
+      - name: Worker bundles (wrangler deploy --dry-run)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"

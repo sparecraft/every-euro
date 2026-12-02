@@ -1,0 +1,28 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "pk-ent-02",
+      "transaction_id": "pk-tx-02",
+      "transaction_amount": { "currency": "EUR", "amount": "50.00" },
+      "debtor": { "name": "W EXAMPLE" },
+      "credit_debit_indicator": "CRDT",
+      "status": "BOOK",
+      "booking_date": "2026-10-15",
+      "value_date": "2026-10-15",
+      "remittance_information": ["ROUND UP OCTOBER"],
+      "bank_transaction_code": { "description": "Internal transfer" }
+    },
+    {
+      "entry_reference": "pk-ent-01",
+      "transaction_id": "pk-tx-01",
+      "transaction_amount": { "currency": "EUR", "amount": "200.00" },
+      "debtor": { "name": "W EXAMPLE" },
+      "credit_debit_indicator": "CRDT",
+      "status": "BOOK",
+      "booking_date": "2026-03-02",
+      "value_date": "2026-03-02",
+      "remittance_information": ["POCKET OPENED"],
+      "bank_transaction_code": { "description": "Internal transfer" }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "example": 39,
+  "title": "Yearly by-date target, set-aside",
+  "rule": "budget-rules.md §13",
+  "extends": "ex37-yearly-by-date-refill",
+  "today": "2027-02-15",
+  "steps": [
+    {
+      "title": "the target is set_aside: the 200.00 carry-in is ignored",
+      "do": [{ "op": "update_target", "category": "Car Insurance", "set": { "mode": "set_aside" } }],
+      "expect": { "categories": { "2027-02": { "Car Insurance": { "funded": "700.00", "needed": "160.00" } } } }
+    },
+    {
+      "title": "with 160.00 assigned in Feb",
+      "do": [{ "op": "assign", "category": "Car Insurance", "month": "2027-02", "amount": "160.00" }],
+      "expect": { "categories": { "2027-02": { "Car Insurance": { "progress": 57 } } } }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "session_id": "5e55a0e0-0000-4000-8000-000000000002",
+  "accounts": [
+    {
+      "account_id": { "iban": "IE00MOCK99000000000001" },
+      "name": "Current Account",
+      "currency": "EUR",
+      "uid": "b2b2b2b2-0000-4000-8000-000000000001",
+      "identification_hash": "bW9jay1jdXJyZW50LWFjY291bnQ="
+    },
+    {
+      "account_id": { "iban": "IE00MOCK99000000000002" },
+      "name": "Joint Account (A & B)",
+      "currency": "EUR",
+      "uid": "b2b2b2b2-0000-4000-8000-000000000002",
+      "identification_hash": "bW9jay1qb2ludC1hY2NvdW50"
+    }
+  ],
+  "aspsp": { "name": "Mock ASPSP", "country": "IE" },
+  "psu_type": "personal",
+  "access": { "valid_until": "2027-04-21T04:00:00.000000+00:00" }
+}

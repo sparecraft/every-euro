@@ -1,0 +1,29 @@
+{
+  "example": 3,
+  "title": "Leftover carries; a past month shows what later months left",
+  "rule": "budget-rules.md §2",
+  "extends": "ex02-spending-moves-available",
+  "today": "2027-02-15",
+  "categories": ["Fun"],
+  "transactions": [
+    { "account": "Current", "date": "2027-02-01", "payee": "Salary", "amount": "2100.00", "category": "Inflow: Ready to Assign" }
+  ],
+  "assignments": [
+    { "month": "2027-02", "category": "Groceries", "amount": "300.00" },
+    { "month": "2027-02", "category": "Rent", "amount": "900.00" },
+    { "month": "2027-02", "category": "Fun", "amount": "100.00" }
+  ],
+  "expect": {
+    "months": {
+      "2027-01": { "l": "800.00", "a": "1300.00", "f": "800.00", "rta": "0.00" },
+      "2027-02": { "l": "1600.00", "rta": "1600.00" }
+    },
+    "categories": {
+      "2027-02": {
+        "Groceries": { "available": "554.50" },
+        "Rent": { "available": "900.00" },
+        "Fun": { "available": "100.00" }
+      }
+    }
+  }
+}

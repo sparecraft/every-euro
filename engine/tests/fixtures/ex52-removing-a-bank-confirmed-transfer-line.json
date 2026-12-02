@@ -1,0 +1,86 @@
+{
+  "example": 52,
+  "title": "Removing a transfer line the bank confirmed on the other side",
+  "rule": "budget-rules.md §6",
+  "today": "2027-02-15",
+  "budgets": {
+    "typed by hand": {
+      "extends": "fixture-a",
+      "transactions": [
+        { "ref": "split", "account": "Current", "date": "2027-02-09", "amount": "-100.00",
+          "lines": [{ "amount": "-30.00", "category": "Eating Out" }, { "amount": "-70.00", "to": "Cash", "ref": "cash" }] }
+      ],
+      "steps": [
+        {
+          "title": "saved as Eating Out -30.00 and Fun -70.00: the Cash side only the transfer made is deleted",
+          "do": [
+            { "op": "save_split", "ref": "split",
+              "lines": [{ "amount": "-30.00", "category": "Eating Out" }, { "amount": "-70.00", "category": "Fun" }] }
+          ],
+          "expect": {
+            "months": { "2027-02": { "rta": "1520.00" } },
+            "categories": {
+              "2027-02": {
+                "Eating Out": { "activity": "-30.00", "available": "-30.00" },
+                "Fun": { "activity": "-70.00", "available": "30.00" },
+                "Uncategorised": { "available": "0.00" }
+              }
+            },
+            "accounts": { "Current": { "balance_budget": "2974.50" }, "Cash": { "balance_budget": "0.00" } },
+            "rows": { "cash": { "deleted": true } }
+          }
+        }
+      ]
+    },
+    "from the bank": {
+      "extends": "fixture-a",
+      "transactions": [
+        { "ref": "split", "account": "Current", "date": "2027-02-09", "amount": "-100.00",
+          "lines": [{ "amount": "-30.00", "category": "Eating Out" },
+                    { "amount": "-70.00", "to": "Savings", "ref": "savings", "bank": true }] }
+      ],
+      "steps": [
+        {
+          "title": "saved as Eating Out -30.00 and Fun -70.00: the Savings side the bank sent stays, plain",
+          "do": [
+            { "op": "save_split", "ref": "split",
+              "lines": [{ "amount": "-30.00", "category": "Eating Out" }, { "amount": "-70.00", "category": "Fun" }] }
+          ],
+          "expect": {
+            "months": { "2027-02": { "rta": "1520.00" } },
+            "categories": {
+              "2027-02": {
+                "Fun": { "activity": "-70.00", "available": "30.00" },
+                "Uncategorised": { "activity": "70.00", "available": "70.00" }
+              }
+            },
+            "accounts": { "Current": { "balance_budget": "2974.50" }, "Savings": { "balance_budget": "70.00" } },
+            "rows": { "savings": { "deleted": false, "amount": "70.00", "category": null } }
+          }
+        }
+      ]
+    },
+    "reconciled": {
+      "extends": "fixture-a",
+      "transactions": [
+        { "ref": "split", "account": "Current", "date": "2027-02-09", "amount": "-100.00",
+          "lines": [{ "amount": "-30.00", "category": "Eating Out" },
+                    { "amount": "-70.00", "to": "Cash", "ref": "cash", "cleared": "reconciled" }] }
+      ],
+      "steps": [
+        {
+          "title": "saved as Eating Out -30.00 and Fun -70.00: the reconciled Cash side stays, plain",
+          "do": [
+            { "op": "save_split", "ref": "split",
+              "lines": [{ "amount": "-30.00", "category": "Eating Out" }, { "amount": "-70.00", "category": "Fun" }] }
+          ],
+          "expect": {
+            "categories": { "2027-02": { "Uncategorised": { "activity": "70.00", "available": "70.00" } } },
+            "accounts": { "Current": { "balance_budget": "2974.50" }, "Cash": { "balance_budget": "70.00" } },
+            "rows": { "cash": { "deleted": false, "cleared": "reconciled" } }
+          }
+        }
+      ]
+    }
+  }
+}

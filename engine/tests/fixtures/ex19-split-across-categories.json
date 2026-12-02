@@ -1,0 +1,20 @@
+{
+  "example": 19,
+  "title": "Split across categories",
+  "rule": "budget-rules.md §6",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "transactions": [
+    { "account": "Current", "date": "2027-02-08", "payee": "Dunnes", "amount": "-60.00",
+      "lines": [{ "amount": "-45.00", "category": "Groceries" }, { "amount": "-15.00", "category": "Fun" }] }
+  ],
+  "expect": {
+    "categories": {
+      "2027-02": {
+        "Groceries": { "available": "509.50" },
+        "Fun": { "available": "85.00" },
+        "Uncategorised": { "available": "0.00" }
+      }
+    }
+  }
+}

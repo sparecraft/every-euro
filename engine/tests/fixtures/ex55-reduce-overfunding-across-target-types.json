@@ -1,0 +1,96 @@
+{
+  "example": 55,
+  "title": "Quick assign: reduce overfunding across the target types; hidden and snoozed categories keep theirs",
+  "rule": "budget-rules.md §17 Reduce overfunding (down to the target, 2026-11-01)",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "targets": [
+    { "category": "Groceries", "type": "spending_monthly", "amount": "250.00", "mode": "set_aside", "created_month": "2027-01" },
+    { "category": "Fun", "type": "spending_monthly", "amount": "60.00", "mode": "set_aside", "created_month": "2027-01" },
+    { "category": "Eating Out", "type": "spending_monthly", "amount": "20.00", "mode": "set_aside", "created_month": "2027-01" },
+    { "category": "Car Insurance", "type": "spending_by_date", "amount": "1200.00", "mode": "set_aside", "due_month": "2027-06",
+      "repeat": "yearly", "created_month": "2027-01" },
+    { "category": "Vacation", "type": "spending_by_date", "amount": "500.00", "mode": "set_aside", "due_month": "2027-04",
+      "repeat": "once", "created_month": "2027-01" },
+    { "category": "Investing", "type": "balance", "amount": "300.00", "created_month": "2027-01" }
+  ],
+  "assignments": [
+    { "month": "2027-01", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2027-01", "category": "Vacation", "amount": "200.00" },
+    { "month": "2027-01", "category": "Investing", "amount": "350.00" },
+    { "month": "2027-02", "category": "Car Insurance", "amount": "300.00" },
+    { "month": "2027-02", "category": "Vacation", "amount": "400.00" },
+    { "month": "2027-02", "category": "Investing", "amount": "100.00" },
+    { "month": "2027-02", "category": "Eating Out", "amount": "50.00" }
+  ],
+  "expect": {
+    "months": { "2027-01": { "l": "100.00", "rta": "0.00" }, "2027-02": { "l": "20.00", "rta": "20.00" } },
+    "categories": {
+      "2027-02": {
+        "Groceries": { "carry_in": "254.50", "assigned": "300.00", "available": "554.50", "needed": "250.00", "state": "funded" },
+        "Car Insurance": { "funded": "100.00", "months_left": 5, "needed": "220.00", "underfunded": "0.00", "progress": 33 },
+        "Vacation": { "funded": "200.00", "months_left": 3, "needed": "100.00", "progress": 100 },
+        "Investing": { "available": "450.00", "state": "complete" },
+        "Eating Out": { "carry_in": "0.00", "assigned": "50.00", "available": "50.00", "needed": "20.00" }
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": "Fun snoozed for February, Eating Out hidden",
+      "do": [
+        { "op": "snooze", "category": "Fun", "month": "2027-02", "snoozed": true },
+        { "op": "hide_category", "category": "Eating Out" }
+      ],
+      "quick_assign": {
+        "month": "2027-02",
+        "amounts": {
+          "Groceries": { "reduce_overfunding": "250.00" },
+          "Car Insurance": { "reduce_overfunding": "300.00" },
+          "Vacation": { "reduce_overfunding": "300.00" },
+          "Investing": { "reduce_overfunding": "-50.00" },
+          "Fun": { "reduce_overfunding": "100.00" },
+          "Rent": { "reduce_overfunding": "900.00" },
+          "Eating Out": { "reduce_overfunding": "20.00" }
+        },
+        "modes": {
+          "reduce_overfunding": { "changed": 3, "nonzero": 6, "total_before": "2100.00", "total_after": "1800.00",
+                                  "rta_after": "320.00" }
+        }
+      },
+      "expect": { "categories": { "2027-02": { "Fun": { "assigned": "100.00", "state": "snoozed" } } } }
+    },
+    {
+      "title": "reduce overfunding for the whole of February",
+      "do": [{ "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding" }],
+      "returns": [{
+        "changed": { "Groceries": ["300.00", "250.00"], "Vacation": ["400.00", "300.00"], "Investing": ["100.00", "-50.00"] },
+        "total_before": "2100.00", "total_after": "1800.00"
+      }],
+      "expect": {
+        "months": { "2027-02": { "rta": "320.00" } },
+        "categories": {
+          "2027-02": {
+            "Groceries": { "assigned": "250.00", "available": "504.50", "needed": "250.00", "underfunded": "0.00",
+                           "progress": 100, "state": "funded" },
+            "Car Insurance": { "assigned": "300.00", "needed": "220.00", "progress": 33, "state": "funded" },
+            "Vacation": { "assigned": "300.00", "needed": "100.00", "underfunded": "0.00", "progress": 100, "state": "funded" },
+            "Investing": { "assigned": "-50.00", "available": "300.00", "progress": 100, "state": "complete" },
+            "Fun": { "assigned": "100.00", "state": "snoozed" },
+            "Rent": { "assigned": "900.00" },
+            "Eating Out": { "assigned": "50.00" }
+          }
+        }
+      }
+    },
+    {
+      "title": "reduce overfunding on Eating Out alone",
+      "do": [{ "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding", "category": "Eating Out" }],
+      "returns": [{ "changed": { "Eating Out": ["50.00", "20.00"] }, "total_before": "50.00", "total_after": "20.00" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "350.00" } },
+        "categories": { "2027-02": { "Eating Out": { "assigned": "20.00", "available": "20.00", "underfunded": "0.00" } } }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "mcp__every-euro__execute_sql",
+      "mcp__every-euro__list_schemas",
+      "mcp__every-euro__list_objects",
+      "mcp__every-euro__get_object_details",
+      "mcp__every-euro__explain_query"
+    ],
+    "ask": [
+      "mcp__every-euro-write"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Read(./**/.env*)",
+      "Read(./**/*.pem)",
+      "Read(~/**/*.pem)",
+      "Read(./supabase/.env.secrets)",
+      "Read(./setup.credentials.local.txt)",
+      "Read(./scripts/migrate-ynab/.env)",
+      "Read(./scripts/check-sanitised.tokens.local.json)",
+      "Read(~/.config/every-euro/**)",
+      "Edit(./supabase/.env.secrets)",
+      "Edit(~/.config/every-euro/**)"
+    ]
+  }
+}

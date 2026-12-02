@@ -1,0 +1,45 @@
+{
+  "aspsps": [
+    {
+      "name": "Mock ASPSP",
+      "country": "IE",
+      "logo": "https://mock-aspsp.example/logo.svg",
+      "psu_types": [
+        "personal",
+        "business"
+      ],
+      "auth_methods": [
+        {
+          "name": "redirect",
+          "psu_type": "personal",
+          "approach": "REDIRECT",
+          "hidden_method": false
+        }
+      ],
+      "maximum_consent_validity": 15552000,
+      "beta": false,
+      "bic": "MOCKIE00",
+      "required_psu_headers": []
+    },
+    {
+      "name": "Mock Savings Bank",
+      "country": "IE",
+      "logo": "https://mock-savings.example/logo.svg",
+      "psu_types": [
+        "personal"
+      ],
+      "auth_methods": [
+        {
+          "name": "redirect",
+          "psu_type": "personal",
+          "approach": "REDIRECT",
+          "hidden_method": false
+        }
+      ],
+      "maximum_consent_validity": 7776000,
+      "beta": false,
+      "bic": "MOCKIE01",
+      "required_psu_headers": []
+    }
+  ]
+}

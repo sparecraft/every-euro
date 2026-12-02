@@ -1,0 +1,40 @@
+{
+  "example": 20,
+  "title": "Split with transfer lines",
+  "rule": "budget-rules.md §6",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "transactions": [
+    { "ref": "split", "account": "Current", "date": "2027-02-09", "amount": "-100.00",
+      "lines": [{ "amount": "-30.00", "category": "Eating Out" }, { "amount": "-70.00", "to": "Cash" }] }
+  ],
+  "expect": {
+    "months": { "2027-02": { "activity_total": "-30.00" } },
+    "categories": {
+      "2027-02": {
+        "Eating Out": { "activity": "-30.00", "available": "-30.00" },
+        "Uncategorised": { "available": "0.00" }
+      }
+    },
+    "accounts": { "Cash": { "balance_budget": "70.00" } }
+  },
+  "steps": [
+    {
+      "title": "variant: the -70.00 line goes to Brokerage and carries Investing",
+      "do": [
+        { "op": "save_split", "ref": "split",
+          "lines": [{ "amount": "-30.00", "category": "Eating Out" },
+                    { "amount": "-70.00", "to": "Brokerage", "category": "Investing" }] }
+      ],
+      "expect": {
+        "categories": {
+          "2027-02": {
+            "Investing": { "activity": "-70.00", "available": "-70.00" },
+            "Uncategorised": { "available": "0.00" }
+          }
+        },
+        "accounts": { "Brokerage": { "balance_budget": "70.00" }, "Cash": { "balance_budget": "0.00" } }
+      }
+    }
+  ]
+}

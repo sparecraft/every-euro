@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["app/node_modules/vite/bin/vite.js", "preview", "app", "--port", "4173", "--strictPort"],
+      "port": 4173
+    },
+    {
+      "name": "app-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["app/node_modules/vite/bin/vite.js", "app", "--port", "5173", "--strictPort"],
+      "port": 5173
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "example": 37,
+  "title": "Yearly by-date target, refill",
+  "rule": "budget-rules.md §13",
+  "today": "2027-02-15",
+  "accounts": [{ "name": "Current", "kind": "checking", "on_budget": true, "opened_on": "2026-06-01" }],
+  "categories": ["Car Insurance"],
+  "targets": [{ "category": "Car Insurance", "type": "spending_by_date", "amount": "1500.00", "mode": "refill",
+                "due_month": "2027-06", "repeat": "yearly", "created_month": "2026-07" }],
+  "assignments": [
+    { "month": "2026-06", "category": "Car Insurance", "amount": "200.00" },
+    { "month": "2026-07", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2026-08", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2026-09", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2026-10", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2026-11", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2026-12", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2027-01", "category": "Car Insurance", "amount": "100.00" },
+    { "month": "2027-02", "category": "Car Insurance", "amount": "120.00" }
+  ],
+  "expect": {
+    "categories": {
+      "2026-07": { "Car Insurance": { "carry_in": "200.00" } },
+      "2027-02": { "Car Insurance": { "due_month": "2027-06", "months_left": 5, "funded": "900.00", "needed": "120.00",
+                                      "underfunded": "0.00", "progress": 68, "state": "funded" } }
+    }
+  },
+  "steps": [
+    {
+      "title": "a -300.00 spend in December",
+      "do": [{ "op": "add", "transactions": [
+        { "account": "Current", "date": "2026-12-15", "payee": "Garage", "amount": "-300.00", "category": "Car Insurance" }] }],
+      "expect": { "categories": { "2027-02": { "Car Insurance": { "funded": "900.00", "needed": "120.00" } } } }
+    }
+  ]
+}

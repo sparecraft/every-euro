@@ -1,0 +1,22 @@
+{
+  "example": 38,
+  "title": "The yearly cycle rolls",
+  "rule": "budget-rules.md §13",
+  "extends": "ex37-yearly-by-date-refill",
+  "today": "2027-07-15",
+  "assignments": [
+    { "month": "2027-03", "category": "Car Insurance", "amount": "120.00" },
+    { "month": "2027-04", "category": "Car Insurance", "amount": "120.00" },
+    { "month": "2027-05", "category": "Car Insurance", "amount": "120.00" },
+    { "month": "2027-06", "category": "Car Insurance", "amount": "120.00" }
+  ],
+  "transactions": [
+    { "account": "Current", "date": "2027-06-15", "payee": "Insurer", "amount": "-1490.00", "category": "Car Insurance" }
+  ],
+  "expect": {
+    "categories": {
+      "2027-07": { "Car Insurance": { "due_month": "2028-06", "months_left": 12, "carry_in": "10.00", "funded": "10.00",
+                                      "needed": "124.17" } }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "example": 22,
+  "title": "Off-budget start",
+  "rule": "budget-rules.md §7",
+  "today": "2027-01-31",
+  "accounts": [{ "name": "Brokerage", "kind": "investment", "on_budget": false, "opened_on": "2027-01-01" }],
+  "transactions": [
+    { "account": "Brokerage", "date": "2027-01-01", "payee": "Starting Balance", "amount": "5000.00", "kind": "starting_balance" }
+  ],
+  "expect": {
+    "months": { "2027-01": { "income": "0.00", "rta": "0.00" } },
+    "accounts": { "Brokerage": { "balance_native": "5000.00", "balance_budget": "5000.00" } }
+  }
+}

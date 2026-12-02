@@ -1,0 +1,40 @@
+{
+  "example": 48,
+  "title": "Quick assign: a category new this month",
+  "rule": "budget-rules.md §17",
+  "extends": "fixture-a",
+  "today": "2027-03-15",
+  "categories": ["Gifts"],
+  "assignments": [{ "month": "2027-03", "category": "Gifts", "amount": "40.00" }],
+  "quick_assign": {
+    "month": "2027-03",
+    "amounts": {
+      "Gifts": { "assigned_last_month": "0.00", "spent_last_month": "0.00", "average_assigned": "0.00",
+                 "average_spent": "0.00" }
+    }
+  },
+  "expect": {
+    "months": { "2027-03": { "rta": "1480.00" } },
+    "categories": { "2027-03": { "Gifts": { "carry_in": "0.00", "assigned": "40.00", "available": "40.00" } } }
+  },
+  "steps": [
+    {
+      "title": "assigned last month replaces the 40.00 with 0.00",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "assigned_last_month", "category": "Gifts" }],
+      "returns": [{ "changed": { "Gifts": ["40.00", "0.00"] }, "total_before": "40.00", "total_after": "0.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1520.00" } },
+        "categories": { "2027-03": { "Gifts": { "assigned": "0.00", "available": "0.00" } } }
+      }
+    },
+    {
+      "title": "average spent then changes nothing",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "average_spent", "category": "Gifts" }],
+      "returns": [{ "changed": {}, "total_before": "0.00", "total_after": "0.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1520.00" } },
+        "categories": { "2027-03": { "Gifts": { "assigned": "0.00" } } }
+      }
+    }
+  ]
+}

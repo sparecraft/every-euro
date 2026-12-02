@@ -1,0 +1,99 @@
+{
+  "example": 54,
+  "title": "Quick assign: reduce overfunding after a month that spent less",
+  "rule": "budget-rules.md §17 Reduce overfunding, §13 Future months",
+  "extends": "ex53-refill-target-in-future-months",
+  "today": "2027-02-15",
+  "quick_assign": {
+    "month": "2027-02",
+    "amounts": {
+      "Family": { "reduce_overfunding": "260.00" },
+      "Groceries": { "reduce_overfunding": "300.00" }
+    },
+    "modes": {
+      "reduce_overfunding": { "changed": 1, "nonzero": 4, "total_before": "1570.00", "total_after": "1560.00",
+                              "rta_after": "990.00" }
+    }
+  },
+  "expect": {
+    "months": { "2027-02": { "rta": "980.00" } },
+    "categories": { "2027-02": { "Family": { "carry_in": "10.00", "assigned": "270.00", "available": "280.00", "needed": "260.00" } } }
+  },
+  "steps": [
+    {
+      "title": "reduce overfunding for the whole of February",
+      "do": [{ "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding" }],
+      "returns": [{ "changed": { "Family": ["270.00", "260.00"] }, "total_before": "1570.00", "total_after": "1560.00" }],
+      "quick_assign": {
+        "month": "2027-02",
+        "amounts": { "Family": { "reduce_overfunding": "260.00" } },
+        "modes": {
+          "reduce_overfunding": { "changed": 0, "total_before": "1560.00", "total_after": "1560.00", "rta_after": "990.00" }
+        }
+      },
+      "expect": {
+        "months": { "2027-02": { "rta": "990.00" } },
+        "categories": {
+          "2027-02": { "Family": { "assigned": "260.00", "available": "270.00", "needed": "260.00", "underfunded": "0.00",
+                                   "progress": 100, "state": "funded" },
+                       "Groceries": { "assigned": "300.00" }, "Rent": { "assigned": "900.00" }, "Fun": { "assigned": "100.00" } }
+        }
+      }
+    },
+    {
+      "title": "the same again changes nothing",
+      "do": [{ "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding" }],
+      "returns": [{ "changed": {}, "total_before": "1560.00", "total_after": "1560.00" }],
+      "expect": { "months": { "2027-02": { "rta": "990.00" } } }
+    },
+    {
+      "title": "March pre-assigned 270.00: a future month, nothing to reduce",
+      "do": [
+        { "op": "assign", "category": "Family", "month": "2027-03", "amount": "270.00" },
+        { "op": "quick_assign", "month": "2027-03", "mode": "reduce_overfunding", "category": "Family" }
+      ],
+      "returns": [{ "changed": {}, "total_before": "270.00", "total_after": "270.00" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "720.00" }, "2027-03": { "rta": "720.00" } },
+        "categories": {
+          "2027-03": { "Family": { "carry_in": "270.00", "assigned": "270.00", "available": "540.00", "funded": "0.00",
+                                   "needed": "270.00", "underfunded": "0.00", "state": "funded" } }
+        }
+      }
+    },
+    {
+      "title": "viewed in March with nothing spent in February: the carry-in covers March",
+      "today": "2027-03-15",
+      "do": [],
+      "quick_assign": {
+        "month": "2027-03",
+        "amounts": { "Family": { "reduce_overfunding": "0.00" } },
+        "modes": {
+          "reduce_overfunding": { "changed": 1, "nonzero": 0, "total_before": "270.00", "total_after": "0.00",
+                                  "rta_after": "990.00" }
+        }
+      },
+      "expect": {
+        "months": { "2027-03": { "rta": "720.00" } },
+        "categories": { "2027-03": { "Family": { "carry_in": "270.00", "funded": "270.00", "needed": "0.00" } } }
+      }
+    },
+    {
+      "title": "February's payment, then reduce overfunding for the whole of March",
+      "do": [
+        { "op": "add", "transactions": [
+          { "account": "Current", "date": "2027-02-20", "payee": "Dad", "amount": "-270.00", "category": "Family" }] },
+        { "op": "quick_assign", "month": "2027-03", "mode": "reduce_overfunding" }
+      ],
+      "returns": [{ "changed": {}, "total_before": "270.00", "total_after": "270.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "720.00" } },
+        "categories": {
+          "2027-02": { "Family": { "available": "0.00" } },
+          "2027-03": { "Family": { "carry_in": "0.00", "assigned": "270.00", "available": "270.00", "needed": "270.00",
+                                   "underfunded": "0.00", "state": "funded" } }
+        }
+      }
+    }
+  ]
+}

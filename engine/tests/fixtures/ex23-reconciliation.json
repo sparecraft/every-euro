@@ -1,0 +1,31 @@
+{
+  "example": 23,
+  "title": "Reconciliation (write path)",
+  "rule": "budget-rules.md §8",
+  "extends": "fixture-a",
+  "today": "2027-02-28",
+  "transactions": [
+    { "ref": "coffee", "account": "Current", "date": "2027-02-14", "payee": "Coffee", "amount": "-10.00", "category": "Fun",
+      "cleared": "uncleared" }
+  ],
+  "expect": {
+    "accounts": { "Current": { "cleared_balance": "3074.50", "working_balance": "3064.50" } }
+  },
+  "steps": [
+    {
+      "title": "the bank shows 3,070.50",
+      "do": [{ "op": "reconcile", "account": "Current", "balance": "3070.50", "ref": "adjustment" }],
+      "expect": {
+        "rows": {
+          "adjustment": { "date": "2027-02-28", "amount": "-4.00", "category": "Inflow: Ready to Assign",
+                          "cleared": "reconciled", "kind": "reconciliation_adjustment" },
+          "coffee": { "cleared": "uncleared" }
+        },
+        "account_rows": { "Current": { "reconciled": 6, "cleared": 0, "uncleared": 1 } },
+        "months": { "2027-02": { "income": "2096.00", "rta": "1516.00" } },
+        "categories": { "2027-02": { "Fun": { "available": "90.00" } } },
+        "accounts": { "Current": { "cleared_balance": "3070.50", "working_balance": "3060.50" } }
+      }
+    }
+  ]
+}

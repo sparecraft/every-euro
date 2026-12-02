@@ -1,0 +1,114 @@
+-- A hand-run bootstrap for a two-person household (Alice in slot 1, Bob in slot 2), as postgres
+-- over the session pooler. The usual path is `node scripts/setup.ts bootstrap` (SETUP.md "Core
+-- setup"), which does the same from setup.local.json for one to four people, any budgets and
+-- currencies, and can create the logins; this file is the plain-SQL equivalent to read or adapt
+-- (AGENTS.md decisions 5 and 6; docs/data-model.md §1 decision 13, §3 and §8).
+-- It holds no ids or secrets: the two Auth user ids (Supabase dashboard → Authentication →
+-- Users) come in as psql variables, so the file needs no editing. The simplest way to run it is
+-- the dashboard's SQL editor, with the \set line removed and each :'…_id' replaced by the
+-- quoted id. With psql (`brew install libpq`), run
+--   psql -v ON_ERROR_STOP=1 -v alice_id=<uuid> -v bob_id=<uuid> -f supabase/seed/prod-bootstrap.sql.example
+-- with the connection given by PGHOST, PGPORT, PGUSER and PGDATABASE and the password typed at
+-- psql's prompt, never written into a command line.
+--
+-- It creates, each only if missing, so a re-run changes nothing:
+-- * the two profiles (the auth.users trigger normally has), named Alice and Bob, with their
+--   household slots 1 and 2 and the agent roles claude_m1 and claude_m2 (no password until
+--   SETUP.md "Add-on 3"); a slot or role found on the wrong profile (a run with the two ids
+--   swapped) moves to the right one;
+-- * the budgets Alice, Bob and Household, in EUR;
+-- * memberships: Alice → Alice + Household, Bob → Bob + Household;
+-- * each budget's Inflow: Ready to Assign category;
+-- * must_change_password in each user's app metadata (only the server writes it) while that
+--   user has never signed in, so the app forces a new password at first login, right after
+--   the password sign-in; the app clears it with clear_must_change_password(). The dashboard's Add user form
+--   sets no metadata.
+-- A run with the two ids swapped also gives each person the other's memberships and name:
+-- fix those by hand (budget_members, profiles.display_name) before re-running.
+-- Bob's consent to Alice's analysis of his budget, if he gives it, is one more
+-- membership: uncomment the marked line and re-run.
+
+\set ON_ERROR_STOP on
+begin;
+
+-- psql substitutes variables outside dollar quotes only; the block reads them back from here.
+select set_config('bootstrap.alice_id', :'alice_id', true) as alice_id,
+       set_config('bootstrap.bob_id', :'bob_id', true) as bob_id;
+
+do $$
+declare
+  w uuid := current_setting('bootstrap.alice_id')::uuid;
+  s uuid := current_setting('bootstrap.bob_id')::uuid;
+  v_name text;
+  v_budget uuid;
+  v_budgets jsonb := '{}';
+begin
+  if w = s then
+    raise exception 'alice_id and bob_id are the same user';
+  end if;
+  if (select count(*) from auth.users u where u.id in (w, s)) <> 2 then
+    raise exception 'both ids must be users in auth.users (create them in the dashboard first)';
+  end if;
+
+  -- People: the trigger's default name (the email's local part) becomes the real one; a name
+  -- the person has chosen since is kept
+  insert into public.profiles (user_id, display_name) values (w, 'Alice'), (s, 'Bob')
+  on conflict (user_id) do nothing;
+  update public.profiles p set display_name = x.name
+  from (values (w, 'Alice'), (s, 'Bob')) x(user_id, name), auth.users u
+  where p.user_id = x.user_id and u.id = x.user_id
+    and p.display_name = coalesce(nullif(split_part(u.email, '@', 1), ''), 'user');
+  -- Slots and agent roles are unique: first take each one off any other profile (the ids were
+  -- swapped once), then set it, so a re-run never trips the unique constraints
+  update public.profiles p set claude_role = null
+  where p.claude_role in ('claude_m1', 'claude_m2')
+    and (p.user_id, p.claude_role) not in ((w, 'claude_m1'::name), (s, 'claude_m2'::name));
+  update public.profiles p set member_slot = null
+  where p.member_slot in (1, 2) and (p.user_id, p.member_slot) not in ((w, 1::smallint), (s, 2::smallint));
+  update public.profiles set claude_role = 'claude_m1', member_slot = 1
+  where user_id = w and (claude_role is distinct from 'claude_m1' or member_slot is distinct from 1);
+  update public.profiles set claude_role = 'claude_m2', member_slot = 2
+  where user_id = s and (claude_role is distinct from 'claude_m2' or member_slot is distinct from 2);
+
+  -- Budgets, each with its Inflow: Ready to Assign (one per budget: categories_one_inflow)
+  foreach v_name in array array['Alice', 'Bob', 'Household'] loop
+    select b.id into v_budget from public.budgets b
+    where b.name = v_name and not b.is_staging order by b.created_at limit 1;
+    if v_budget is null then
+      insert into public.budgets (name, currency) values (v_name, 'EUR') returning id into v_budget;
+    end if;
+    insert into public.categories (budget_id, name, is_inflow, sort_order)
+    select v_budget, 'Inflow: Ready to Assign', true, -1
+    where not exists (select 1 from public.categories c where c.budget_id = v_budget and c.is_inflow);
+    v_budgets := v_budgets || jsonb_build_object(v_name, v_budget);
+  end loop;
+
+  -- Memberships (data-model.md §3): personal budgets are private, Household is shared
+  insert into public.budget_members (budget_id, user_id) values
+    ((v_budgets ->> 'Alice')::uuid, w),
+    ((v_budgets ->> 'Household')::uuid, w),
+    ((v_budgets ->> 'Bob')::uuid, s),
+    ((v_budgets ->> 'Household')::uuid, s)
+    -- , ((v_budgets ->> 'Bob')::uuid, w)   -- only with Bob's consent (AGENTS.md decision 6)
+  on conflict do nothing;
+
+  -- First login: the app sends a user with this flag to "change password" right after the
+  -- password sign-in. App metadata, not user metadata: the user cannot clear it without the app
+  update auth.users u
+  set raw_app_meta_data = coalesce(u.raw_app_meta_data, '{}'::jsonb) || '{"must_change_password": true}'::jsonb
+  where u.id in (w, s) and u.last_sign_in_at is null
+    and coalesce(u.raw_app_meta_data ->> 'must_change_password', '') <> 'true';
+
+  raise notice 'budgets: %', v_budgets;
+end $$;
+
+-- What the two logins can see now (budget names and members only).
+select b.name as budget, string_agg(p.display_name, ', ' order by p.display_name) as members
+from public.budgets b
+join public.budget_members m on m.budget_id = b.id
+join public.profiles p on p.user_id = m.user_id
+where not b.is_staging
+group by b.name
+order by b.name;
+
+commit;

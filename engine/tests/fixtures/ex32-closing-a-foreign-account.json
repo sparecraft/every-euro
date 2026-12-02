@@ -1,0 +1,25 @@
+{
+  "example": 32,
+  "title": "Closing a foreign account (write path)",
+  "rule": "budget-rules.md §12",
+  "extends": "ex30-balances-and-invariant",
+  "today": "2027-02-15",
+  "transfers": [
+    { "ref": "out", "date": "2027-02-20", "from": "USD Pocket", "to": "Current", "amount": "866.00", "to_amount": "801.85" }
+  ],
+  "expect": {
+    "accounts": { "USD Pocket": { "balance_native": "0.00", "balance_budget": "52.91" } }
+  },
+  "steps": [
+    {
+      "title": "close USD Pocket",
+      "do": [{ "op": "close_account", "account": "USD Pocket", "date": "2027-02-20", "ref": "fx" }],
+      "expect": {
+        "rows": { "fx": { "date": "2027-02-20", "amount": "0.00", "amount_budget": "-52.91",
+                          "category": "Inflow: Ready to Assign", "kind": "fx_adjustment" } },
+        "months": { "2027-02": { "income": "-52.91" } },
+        "accounts": { "USD Pocket": { "balance_native": "0.00", "balance_budget": "0.00", "closed": true } }
+      }
+    }
+  ]
+}

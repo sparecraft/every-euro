@@ -1,0 +1,27 @@
+{
+  "example": 13,
+  "title": "Editing a past month recomputes everything",
+  "rule": "budget-rules.md §3",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "expect": {
+    "categories": { "2027-01": { "Eating Out": { "available": "-30.00" } } }
+  },
+  "steps": [
+    {
+      "title": "the Restaurant row re-dated to 2027-02-20",
+      "do": [{ "op": "update", "ref": "restaurant", "set": { "date": "2027-02-20" } }],
+      "expect": {
+        "months": {
+          "2027-01": { "l": "750.00", "rta": "0.00" },
+          "2027-02": { "l": "1550.00", "rta": "1550.00" },
+          "2027-03": { "l": "1520.00" }
+        },
+        "categories": {
+          "2027-01": { "Eating Out": { "available": "50.00" } },
+          "2027-02": { "Eating Out": { "carry_in": "50.00", "assigned": "0.00", "activity": "-80.00", "available": "-30.00" } }
+        }
+      }
+    }
+  ]
+}

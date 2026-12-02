@@ -1,0 +1,7 @@
+# Line endings: LF everywhere (the shell scripts break with CRLF, e.g. on a Windows clone);
+# bank fixtures stay byte for byte as written, since some test CRLF handling.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+tests/fixtures/** -text
+app/src/**/fixtures/** -text

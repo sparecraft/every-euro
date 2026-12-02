@@ -1,0 +1,22 @@
+{
+  "example": 10,
+  "title": "Move money between categories",
+  "rule": "budget-rules.md §2",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "steps": [
+    {
+      "title": "Feb Groceries 200.00 and Eating Out 100.00",
+      "do": [
+        { "op": "assign", "category": "Groceries", "month": "2027-02", "amount": "200.00" },
+        { "op": "assign", "category": "Eating Out", "month": "2027-02", "amount": "100.00" }
+      ],
+      "expect": {
+        "months": { "2027-02": { "rta": "1520.00" } },
+        "categories": {
+          "2027-02": { "Groceries": { "available": "454.50" }, "Eating Out": { "available": "100.00" } }
+        }
+      }
+    }
+  ]
+}

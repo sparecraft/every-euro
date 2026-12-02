@@ -1,0 +1,25 @@
+{
+  "example": 36,
+  "title": "Weekly target",
+  "rule": "budget-rules.md §13",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "targets": [{ "category": "Food Delivery", "type": "spending_weekly", "amount": "50.00", "mode": "refill", "weekday": 5,
+                "created_month": "2027-01" }],
+  "assignments": [{ "month": "2027-02", "category": "Food Delivery", "amount": "110.00" }],
+  "expect": {
+    "categories": {
+      "2027-01": { "Food Delivery": { "target_amount": "250.00" } },
+      "2027-02": { "Food Delivery": { "target_amount": "200.00", "carry_in": "0.00", "underfunded": "90.00", "progress": 55 } }
+    }
+  },
+  "steps": [
+    {
+      "title": "with a Feb carry-in of 150.00 instead",
+      "do": [{ "op": "assign", "category": "Food Delivery", "month": "2027-01", "amount": "150.00" }],
+      "expect": {
+        "categories": { "2027-02": { "Food Delivery": { "carry_in": "150.00", "needed": "50.00", "state": "funded" } } }
+      }
+    }
+  ]
+}

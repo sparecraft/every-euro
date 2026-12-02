@@ -1,0 +1,77 @@
+# Supabase CLI configuration. `supabase link --project-ref <your ref>` connects it to your own
+# project (SETUP.md); `supabase db push` applies supabase/migrations; `supabase config push`
+# applies the [auth] block below to the hosted project. Properties not declared here are left
+# unchanged remotely. site_url follows instance.json (node scripts/instance.ts --write).
+project_id = "every-euro"
+
+[api]
+enabled = true
+port = 54321
+# Never add "private": helpers must not be reachable through PostgREST.
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "https://every-euro.choose-a-subdomain.workers.dev"
+additional_redirect_urls = []
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# Pre-created users only (scripts/setup.ts bootstrap); nobody signs up.
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+password_requirements = "lower_upper_letters_digits"
+
+[auth.email]
+# true = the email provider is on (logins work); sign-ups are blocked by [auth] enable_signup
+enable_signup = true
+enable_confirmations = false
+double_confirm_changes = true
+
+[auth.mfa]
+max_enrolled_factors = 10
+
+# Login is password-only by design (AGENTS.md decision 5): TOTP can
+# be neither enrolled nor verified, and the database no longer asks for aal2.
+[auth.mfa.totp]
+enroll_enabled = false
+verify_enabled = false
+
+# Every Edge Function checks its caller itself (docs/bank-sync.md §2): a user token, the
+# single-use callback nonce, or the cron secret. Declared now so none is ever deployed with
+# the gateway's JWT check, which would block the session-less bank callback.
+[functions.eb-auth-start]
+verify_jwt = false
+
+[functions.eb-callback]
+verify_jwt = false
+
+[functions.eb-sync]
+verify_jwt = false
+
+[functions.eb-sync-now]
+verify_jwt = false
+
+# M3a: continues a pull in a fresh invocation (a handoff, or a callback without waitUntil).
+[functions.eb-sync-worker]
+verify_jwt = false
+
+# M3c: the owner disconnects a connection (closes the bank session, then revokes it).
+[functions.eb-disconnect]
+verify_jwt = false
+
+[functions.fx-rates]
+verify_jwt = false
+
+[functions.broker-balances]
+verify_jwt = false
+
+[functions.alerts-check]
+verify_jwt = false

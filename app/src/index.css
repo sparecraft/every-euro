@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+/* Figures: tabular, so amounts line up in columns and do not jitter when they change. */
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* A control drawn shorter than 44 px keeps a 44 px target (Apple's minimum): an invisible
+   extension above and below it, centred, never wider than the control. */
+@utility hit {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, 2.75rem);
+    translate: 0 -50%;
+  }
+}
+
+/* The iPhone's home indicator and notch. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* One focus ring for everything a keyboard can reach. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+
+  /* A date field keeps to its column: iOS Safari gives a date input a width of its own that neither
+     w-full nor a grid overrules until its native look is off; the text then stays left, and the
+     padding centres it in the 44 px field as the native look did. Figures are tabular, as every
+     amount's are. Once here for every date field (the add forms, Export, quick add). */
+  input[type='date'] {
+    display: block;
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    padding-block: 0.625rem;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type='date']::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* A sheet is open: the page under it does not scroll. */
+  html.sheet-open body {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* Notices (components/ui NoticeProvider) never cover the tab bar or the floating "+ Transaction"
+   (the shell marks the page has-fab): on the phone they sit above the button, on a tablet above
+   its corner. "A new version is ready" (pwa/UpdateBanner, has-update) takes the same place, so
+   the notices stack above it while it shows. While a sheet covers the bottom they move to the top
+   on the phone, and to the left of the docked sheet on a wider screen. Unlayered, so they win
+   over the container's utilities. A register's selection bar (has-selection) lifts them the same way. */
+@media (max-width: 767.98px) {
+  html.has-selection .notices {
+    bottom: calc(9.25rem + env(safe-area-inset-bottom));
+  }
+  html.has-fab .notices,
+  html.has-fab .update-banner {
+    bottom: calc(8rem + env(safe-area-inset-bottom));
+  }
+  html.has-update .notices {
+    bottom: calc(8.25rem + env(safe-area-inset-bottom));
+  }
+  html.has-fab.has-update .notices {
+    bottom: calc(11.5rem + env(safe-area-inset-bottom));
+  }
+  html.sheet-open .notices,
+  html.sheet-open.has-fab.has-update .notices {
+    top: calc(env(safe-area-inset-top) + 0.75rem);
+    bottom: auto;
+  }
+}
+@media (min-width: 768px) {
+  html.has-fab .notices,
+  html.has-selection .notices {
+    bottom: 6rem;
+  }
+  html.has-update .notices {
+    bottom: 5.5rem;
+  }
+  html.sheet-open .notices {
+    right: auto;
+    left: 1.5rem;
+    align-items: flex-start;
+  }
+}

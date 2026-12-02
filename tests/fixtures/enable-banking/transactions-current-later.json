@@ -1,0 +1,43 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "rv-ent-1005",
+      "transaction_id": "rv-tx-a-1005",
+      "transaction_amount": { "currency": "EUR", "amount": "4.50" },
+      "creditor": { "name": "CAFE LUNA" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-10-22",
+      "value_date": "2026-10-22",
+      "transaction_date": "2026-10-21",
+      "remittance_information": ["CAFE LUNA DUBLIN"],
+      "bank_transaction_code": { "description": "Card payment" }
+    },
+    {
+      "entry_reference": "rv-ent-1006",
+      "transaction_id": "rv-tx-a-1006",
+      "transaction_amount": { "currency": "EUR", "amount": "30.40" },
+      "creditor": { "name": "LONDON BOOKSHOP" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-10-22",
+      "value_date": "2026-10-22",
+      "transaction_date": "2026-10-20",
+      "exchange_rate": { "unit_currency": "GBP", "exchange_rate": "1.1783", "instructed_amount": { "currency": "GBP", "amount": "25.80" } },
+      "bank_transaction_code": { "description": "Card payment" }
+    },
+    {
+      "entry_reference": "rv-ent-1001",
+      "transaction_id": "rv-tx-c-1001",
+      "transaction_amount": { "currency": "EUR", "amount": "23.10" },
+      "creditor": { "name": "GROCER ONE DUBLIN" },
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-10-20",
+      "value_date": "2026-10-20",
+      "transaction_date": "2026-10-19",
+      "remittance_information": ["GROCER ONE DUBLIN 2"],
+      "bank_transaction_code": { "description": "Card payment" }
+    }
+  ]
+}

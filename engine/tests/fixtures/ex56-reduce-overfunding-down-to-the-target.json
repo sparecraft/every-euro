@@ -1,0 +1,108 @@
+{
+  "example": 56,
+  "title": "Quick assign: reduce overfunding brings a category down to its target",
+  "rule": "budget-rules.md §17 Reduce overfunding (down to the target, 2026-11-01), §13 Future months",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "targets": [
+    { "category": "Fun", "type": "spending_monthly", "amount": "100.00", "mode": "refill", "created_month": "2027-01" },
+    { "category": "Investing", "type": "balance", "amount": "200.00", "created_month": "2027-01" }
+  ],
+  "assignments": [
+    { "month": "2027-01", "category": "Fun", "amount": "350.00" },
+    { "month": "2027-01", "category": "Investing", "amount": "300.00" },
+    { "month": "2027-03", "category": "Investing", "amount": "50.00" }
+  ],
+  "quick_assign": {
+    "month": "2027-02",
+    "amounts": {
+      "Fun": { "reduce_overfunding": "-250.00" },
+      "Investing": { "reduce_overfunding": "-100.00" },
+      "Groceries": { "reduce_overfunding": "300.00" },
+      "Rent": { "reduce_overfunding": "900.00" }
+    },
+    "modes": {
+      "reduce_overfunding": { "changed": 2, "nonzero": 4, "total_before": "1300.00", "total_after": "850.00",
+                              "rta_after": "1270.00" }
+    }
+  },
+  "expect": {
+    "months": {
+      "2027-01": { "l": "100.00", "rta": "0.00" },
+      "2027-02": { "l": "870.00", "a": "50.00", "rta": "820.00" }
+    },
+    "categories": {
+      "2027-02": {
+        "Fun": { "carry_in": "350.00", "assigned": "100.00", "available": "450.00", "funded": "350.00", "needed": "0.00",
+                 "underfunded": "0.00", "state": "funded" },
+        "Investing": { "carry_in": "300.00", "assigned": "0.00", "available": "300.00", "state": "complete" }
+      },
+      "2027-03": { "Investing": { "carry_in": "300.00", "assigned": "50.00", "available": "350.00" } }
+    }
+  },
+  "steps": [
+    {
+      "title": "March, a future month: an assignment never goes below zero there",
+      "do": [],
+      "quick_assign": {
+        "month": "2027-03",
+        "amounts": { "Investing": { "reduce_overfunding": "0.00" }, "Fun": { "reduce_overfunding": "0.00" } },
+        "modes": {
+          "reduce_overfunding": { "changed": 1, "nonzero": 0, "total_before": "50.00", "total_after": "0.00",
+                                  "rta_after": "870.00" }
+        }
+      },
+      "expect": { "months": { "2027-03": { "rta": "820.00" } } }
+    },
+    {
+      "title": "reduce overfunding for the whole of February",
+      "do": [{ "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding" }],
+      "returns": [{
+        "changed": { "Fun": ["100.00", "-250.00"], "Investing": ["0.00", "-100.00"] },
+        "total_before": "1300.00", "total_after": "850.00"
+      }],
+      "quick_assign": {
+        "month": "2027-02",
+        "amounts": { "Fun": { "reduce_overfunding": "-250.00" }, "Investing": { "reduce_overfunding": "-100.00" } },
+        "modes": {
+          "reduce_overfunding": { "changed": 0, "total_before": "850.00", "total_after": "850.00", "rta_after": "1270.00" }
+        }
+      },
+      "expect": {
+        "months": { "2027-02": { "rta": "1270.00" }, "2027-03": { "rta": "1270.00" } },
+        "categories": {
+          "2027-02": {
+            "Fun": { "assigned": "-250.00", "available": "100.00", "needed": "0.00", "underfunded": "0.00", "progress": 100,
+                     "state": "funded" },
+            "Investing": { "assigned": "-100.00", "available": "200.00", "progress": 100, "state": "complete" },
+            "Groceries": { "assigned": "300.00" },
+            "Rent": { "assigned": "900.00" }
+          }
+        }
+      }
+    },
+    {
+      "title": "the same again changes nothing",
+      "do": [{ "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding" }],
+      "returns": [{ "changed": {}, "total_before": "850.00", "total_after": "850.00" }],
+      "expect": { "months": { "2027-02": { "rta": "1270.00" } } }
+    },
+    {
+      "title": "Fun set back to 100.00 and 180.00 spent from it, then reduced on its own: never overspent",
+      "do": [
+        { "op": "assign", "category": "Fun", "month": "2027-02", "amount": "100.00" },
+        { "op": "add", "transactions": [
+          { "account": "Current", "date": "2027-02-10", "payee": "Cinema", "amount": "-180.00", "category": "Fun" }] },
+        { "op": "quick_assign", "month": "2027-02", "mode": "reduce_overfunding", "category": "Fun" }
+      ],
+      "returns": [{ "changed": { "Fun": ["100.00", "-170.00"] }, "total_before": "100.00", "total_after": "-170.00" }],
+      "expect": {
+        "months": { "2027-02": { "rta": "1190.00" } },
+        "categories": {
+          "2027-02": { "Fun": { "carry_in": "350.00", "assigned": "-170.00", "activity": "-180.00", "available": "0.00",
+                                "underfunded": "0.00", "state": "funded" } }
+        }
+      }
+    }
+  ]
+}

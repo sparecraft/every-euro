@@ -1,0 +1,78 @@
+{
+  "example": 46,
+  "title": "Quick assign: one category, every mode",
+  "rule": "budget-rules.md §17",
+  "extends": "fixture-a",
+  "today": "2027-03-15",
+  "transactions": [
+    { "account": "Current", "date": "2027-02-06", "payee": "Tesco", "amount": "-80.00", "category": "Groceries" },
+    { "account": "Current", "date": "2027-02-12", "payee": "SuperValu", "amount": "12.00", "category": "Groceries" }
+  ],
+  "quick_assign": {
+    "month": "2027-03",
+    "amounts": {
+      "Groceries": { "assigned_last_month": "300.00", "spent_last_month": "68.00", "average_assigned": "200.00",
+                     "average_spent": "37.83" }
+    }
+  },
+  "expect": {
+    "months": { "2027-03": { "rta": "1520.00" } },
+    "categories": { "2027-03": { "Groceries": { "carry_in": "486.50", "assigned": "0.00", "available": "486.50" } } }
+  },
+  "steps": [
+    {
+      "title": "assigned last month",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "assigned_last_month", "category": "Groceries" }],
+      "returns": [{ "changed": { "Groceries": ["0.00", "300.00"] }, "total_before": "0.00", "total_after": "300.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1220.00" } },
+        "categories": { "2027-03": { "Groceries": { "assigned": "300.00", "available": "786.50" } } }
+      }
+    },
+    {
+      "title": "assigned last month again changes nothing",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "assigned_last_month", "category": "Groceries" }],
+      "returns": [{ "changed": {}, "total_before": "300.00", "total_after": "300.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1220.00" } },
+        "categories": { "2027-03": { "Groceries": { "assigned": "300.00" } } }
+      }
+    },
+    {
+      "title": "spent last month",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "spent_last_month", "category": "Groceries" }],
+      "returns": [{ "changed": { "Groceries": ["300.00", "68.00"] }, "total_before": "300.00", "total_after": "68.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1452.00" } },
+        "categories": { "2027-03": { "Groceries": { "assigned": "68.00", "available": "554.50" } } }
+      }
+    },
+    {
+      "title": "average assigned",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "average_assigned", "category": "Groceries" }],
+      "returns": [{ "changed": { "Groceries": ["68.00", "200.00"] }, "total_before": "68.00", "total_after": "200.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1320.00" } },
+        "categories": { "2027-03": { "Groceries": { "assigned": "200.00", "available": "686.50" } } }
+      }
+    },
+    {
+      "title": "average spent",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "average_spent", "category": "Groceries" }],
+      "returns": [{ "changed": { "Groceries": ["200.00", "37.83"] }, "total_before": "200.00", "total_after": "37.83" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1482.17" } },
+        "categories": { "2027-03": { "Groceries": { "assigned": "37.83", "available": "524.33" } } }
+      }
+    },
+    {
+      "title": "reset to zero",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "reset", "category": "Groceries" }],
+      "returns": [{ "changed": { "Groceries": ["37.83", "0.00"] }, "total_before": "37.83", "total_after": "0.00" }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1520.00" } },
+        "categories": { "2027-03": { "Groceries": { "assigned": "0.00", "available": "486.50" } } }
+      }
+    }
+  ]
+}

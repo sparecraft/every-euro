@@ -1,0 +1,29 @@
+{
+  "example": 26,
+  "title": "Household contribution",
+  "rule": "budget-rules.md §11",
+  "today": "2027-02-15",
+  "budgets": {
+    "W": {
+      "extends": "fixture-a",
+      "assignments": [{ "month": "2027-02", "category": "Household Plan", "amount": "750.00" }],
+      "transactions": [
+        { "account": "Current", "date": "2027-02-01", "payee": "Household", "amount": "-750.00", "category": "Household Plan" }
+      ],
+      "expect": {
+        "months": { "2027-02": { "rta": "770.00" } },
+        "categories": { "2027-02": { "Household Plan": { "activity": "-750.00", "available": "0.00" } } }
+      }
+    },
+    "H": {
+      "accounts": [{ "name": "Joint Revolut", "kind": "checking", "on_budget": true, "opened_on": "2027-01-01" }],
+      "transactions": [
+        { "account": "Joint Revolut", "date": "2027-01-01", "payee": "Starting Balance", "amount": "500.00",
+          "category": "Inflow: Ready to Assign", "kind": "starting_balance" },
+        { "account": "Joint Revolut", "date": "2027-02-01", "payee": "Alice", "amount": "750.00",
+          "category": "Inflow: Ready to Assign" }
+      ],
+      "expect": { "months": { "2027-02": { "income": "750.00", "rta": "1250.00" } } }
+    }
+  }
+}

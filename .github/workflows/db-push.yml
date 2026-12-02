@@ -1,0 +1,99 @@
+# Applies pending migrations (and optionally deploys Edge Functions) to your own Supabase project
+# from CI, so nobody needs a laptop terminal. Manual trigger only, on a fork. The project ref
+# comes from instance.json (it must hold real values). Secrets the owner sets in GitHub (never in
+# the repo): SUPABASE_ACCESS_TOKEN (dashboard → Account → Access
+# tokens) and SUPABASE_DB_PASSWORD (project → Settings → Database → reset password).
+name: Supabase push
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_functions:
+        description: "Space-separated Edge Function names to deploy after the push (empty = none)"
+        required: false
+        default: ""
+      config_push:
+        description: "Also push supabase/config.toml settings (auth) to the project"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The secrets reach only the steps that call the Supabase CLI, never npm or node.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The project ref, the Auth site URL and the bank callback in the functions come from
+      # instance.json: never push while it holds template values (docs/self-host.md §1).
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      - name: instance.json holds real values
+        run: node scripts/instance.ts --deployable
+      - name: Project ref from instance.json
+        run: |
+          ref="$(node scripts/instance.ts --get supabaseUrl | sed -E 's#^https://([a-z0-9]{20})\.supabase\.co$#\1#')"
+          [[ "$ref" =~ ^[a-z0-9]{20}$ ]] || { echo "instance.json's supabaseUrl has no project ref"; exit 1; }
+          echo "PROJECT_REF=$ref" >> "$GITHUB_ENV"
+      # The same CLI version as package.json's devDependency, from a pinned action commit
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 2.122.1
+      - name: Check secrets are present
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          test -n "$SUPABASE_ACCESS_TOKEN" || { echo "SUPABASE_ACCESS_TOKEN secret missing"; exit 1; }
+          test -n "$SUPABASE_DB_PASSWORD" || { echo "SUPABASE_DB_PASSWORD secret missing"; exit 1; }
+      - name: Link
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase link --project-ref "$PROJECT_REF"
+      - name: Pending migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase migration list
+      - name: Push migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase db push --yes
+      - name: Push config
+        if: ${{ inputs.config_push }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase config push --yes
+      # The input is passed through the environment and checked name by name, so it is never
+      # pasted into the script as code.
+      - name: Deploy functions
+        if: ${{ inputs.deploy_functions != '' }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          FUNCTIONS: ${{ inputs.deploy_functions }}
+        run: |
+          read -r -a names <<< "$FUNCTIONS"
+          for f in "${names[@]}"; do
+            [[ "$f" =~ ^[a-z0-9-]+$ && -d "supabase/functions/$f" ]] || { echo "not a function in supabase/functions: $f"; exit 1; }
+          done
+          for f in "${names[@]}"; do
+            supabase functions deploy "$f" --project-ref "$PROJECT_REF" --use-api
+          done
+      - name: Result
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase migration list

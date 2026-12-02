@@ -1,0 +1,36 @@
+{
+  "session_id": "5e55a0e0-0000-4000-8000-000000000001",
+  "accounts": [
+    {
+      "account_id": { "iban": "IE00MOCK99000000000001" },
+      "all_account_ids": [{ "identification": "IE00MOCK99000000000001", "scheme_name": "IBAN" }],
+      "account_servicer": { "bic_fi": "MOCKIE00", "name": "Mock ASPSP" },
+      "name": "Current Account",
+      "details": "Personal current account",
+      "usage": "PRIV",
+      "cash_account_type": "CACC",
+      "product": "Mock Current",
+      "currency": "EUR",
+      "uid": "a1a1a1a1-0000-4000-8000-000000000001",
+      "identification_hash": "bW9jay1jdXJyZW50LWFjY291bnQ=",
+      "identification_hashes": ["bW9jay1jdXJyZW50LWFjY291bnQ="]
+    },
+    {
+      "account_id": { "iban": "IE00MOCK99000000000002" },
+      "all_account_ids": [{ "identification": "IE00MOCK99000000000002", "scheme_name": "IBAN" }],
+      "account_servicer": { "bic_fi": "MOCKIE00", "name": "Mock ASPSP" },
+      "name": "Joint Account (A & B)",
+      "details": "Joint current account",
+      "usage": "PRIV",
+      "cash_account_type": "CACC",
+      "product": "Mock Joint",
+      "currency": "EUR",
+      "uid": "a1a1a1a1-0000-4000-8000-000000000002",
+      "identification_hash": "bW9jay1qb2ludC1hY2NvdW50",
+      "identification_hashes": ["bW9jay1qb2ludC1hY2NvdW50"]
+    }
+  ],
+  "aspsp": { "name": "Mock ASPSP", "country": "IE" },
+  "psu_type": "personal",
+  "access": { "valid_until": "2027-04-20T04:00:00.000000+00:00" }
+}

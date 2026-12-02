@@ -1,0 +1,70 @@
+{
+  "example": 50,
+  "title": "Quick assign: the whole month over-assigns; hidden categories keep theirs",
+  "rule": "budget-rules.md §17, §2",
+  "extends": "fixture-a",
+  "today": "2027-03-15",
+  "assignments": [
+    { "month": "2027-02", "category": "Vacation", "amount": "400.00" },
+    { "month": "2027-03", "category": "Fun", "amount": "25.00" }
+  ],
+  "expect": {
+    "months": {
+      "2027-02": { "l": "1120.00", "a": "25.00", "rta": "1095.00", "over_assigned_months": [] },
+      "2027-03": { "assigned_total": "25.00", "rta": "1095.00" }
+    }
+  },
+  "steps": [
+    {
+      "title": "Fun hidden",
+      "do": [{ "op": "hide_category", "category": "Fun" }],
+      "quick_assign": {
+        "month": "2027-03",
+        "amounts": {
+          "Fun": { "assigned_last_month": "100.00" },
+          "Vacation": { "assigned_last_month": "400.00" }
+        },
+        "modes": {
+          "assigned_last_month": { "changed": 3, "nonzero": 3, "total_before": "0.00", "total_after": "1600.00",
+                                   "rta_after": "-505.00" },
+          "reset": { "changed": 0, "nonzero": 0, "total_before": "0.00", "total_after": "0.00", "rta_after": "1095.00" }
+        }
+      },
+      "expect": { "months": { "2027-03": { "rta": "1095.00" } }, "categories": { "2027-03": { "Fun": { "assigned": "25.00" } } } }
+    },
+    {
+      "title": "assigned last month for the whole of March",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "assigned_last_month" }],
+      "returns": [{
+        "changed": { "Groceries": ["0.00", "300.00"], "Rent": ["0.00", "900.00"], "Vacation": ["0.00", "400.00"] },
+        "total_before": "0.00", "total_after": "1600.00"
+      }],
+      "expect": {
+        "months": {
+          "2027-02": { "rta": "0.00", "over_assigned_months": ["2027-03", "2027-04"] },
+          "2027-03": { "assigned_total": "1625.00", "l": "-505.00", "rta": "-505.00" }
+        },
+        "categories": {
+          "2027-03": {
+            "Groceries": { "assigned": "300.00" }, "Rent": { "assigned": "900.00" }, "Vacation": { "assigned": "400.00" },
+            "Fun": { "assigned": "25.00" }, "Eating Out": { "assigned": "0.00" }
+          }
+        }
+      }
+    },
+    {
+      "title": "reset to zero for the whole of March",
+      "do": [{ "op": "quick_assign", "month": "2027-03", "mode": "reset" }],
+      "returns": [{
+        "changed": { "Groceries": ["300.00", "0.00"], "Rent": ["900.00", "0.00"], "Vacation": ["400.00", "0.00"] },
+        "total_before": "1600.00", "total_after": "0.00"
+      }],
+      "expect": {
+        "months": { "2027-02": { "rta": "1095.00", "over_assigned_months": [] }, "2027-03": { "rta": "1095.00" } },
+        "categories": {
+          "2027-03": { "Groceries": { "assigned": "0.00" }, "Vacation": { "assigned": "0.00" }, "Fun": { "assigned": "25.00" } }
+        }
+      }
+    }
+  ]
+}

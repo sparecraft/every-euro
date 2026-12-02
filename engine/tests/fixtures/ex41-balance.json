@@ -1,0 +1,19 @@
+{
+  "example": 41,
+  "title": "Balance target",
+  "rule": "budget-rules.md §13",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "targets": [{ "category": "Vacation", "type": "balance", "amount": "3000.00", "created_month": "2027-01" }],
+  "assignments": [{ "month": "2027-01", "category": "Vacation", "amount": "1200.00" }],
+  "expect": {
+    "categories": { "2027-02": { "Vacation": { "available": "1200.00", "needed": "0.00", "progress": 40, "state": "on_track" } } }
+  },
+  "steps": [
+    {
+      "title": "at 3,000.00",
+      "do": [{ "op": "assign", "category": "Vacation", "month": "2027-02", "amount": "1800.00" }],
+      "expect": { "categories": { "2027-02": { "Vacation": { "available": "3000.00", "progress": 100, "state": "complete" } } } }
+    }
+  ]
+}

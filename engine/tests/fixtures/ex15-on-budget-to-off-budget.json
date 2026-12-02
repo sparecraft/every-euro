@@ -1,0 +1,16 @@
+{
+  "example": 15,
+  "title": "Transfer on-budget to off-budget",
+  "rule": "budget-rules.md §5",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "assignments": [{ "month": "2027-02", "category": "Investing", "amount": "200.00" }],
+  "transfers": [
+    { "ref": "invest", "date": "2027-02-05", "from": "Current", "to": "Brokerage", "amount": "200.00", "category": "Investing" }
+  ],
+  "expect": {
+    "months": { "2027-02": { "rta": "1320.00" } },
+    "categories": { "2027-02": { "Investing": { "activity": "-200.00", "available": "0.00" } } },
+    "accounts": { "Brokerage": { "balance_budget": "200.00" } }
+  }
+}

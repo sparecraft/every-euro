@@ -1,0 +1,1 @@
+{ "code": 429, "message": "Rate limit exceeded by the ASPSP", "error": "ASPSP_RATE_LIMIT_EXCEEDED", "detail": null }

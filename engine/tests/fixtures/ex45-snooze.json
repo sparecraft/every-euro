@@ -1,0 +1,79 @@
+{
+  "example": 45,
+  "title": "Target snooze",
+  "rule": "budget-rules.md §13 Snooze",
+  "extends": "fixture-a",
+  "today": "2027-03-15",
+  "transactions": [
+    { "account": "Current", "date": "2027-02-20", "payee": "Cinema", "amount": "-35.00", "category": "Fun" }
+  ],
+  "targets": [{ "category": "Fun", "type": "spending_monthly", "amount": "100.00", "mode": "refill", "created_month": "2027-01" }],
+  "expect": {
+    "categories": {
+      "2027-03": { "Fun": { "carry_in": "65.00", "assigned": "0.00", "needed": "35.00", "underfunded": "35.00",
+                            "progress": 65, "state": "underfunded" } }
+    }
+  },
+  "steps": [
+    {
+      "title": "Fun snoozed for March",
+      "do": [{ "op": "snooze", "category": "Fun", "month": "2027-03", "snoozed": true }],
+      "expect": {
+        "months": { "2027-03": { "rta": "1520.00" } },
+        "categories": {
+          "2027-03": { "Fun": { "carry_in": "65.00", "assigned": "0.00", "available": "65.00", "needed": "35.00",
+                                "underfunded": "0.00", "progress": 65, "state": "snoozed", "target_amount": "100.00",
+                                "funded": "65.00" } },
+          "2027-04": { "Fun": { "carry_in": "65.00", "funded": "0.00", "needed": "100.00", "underfunded": "100.00",
+                                "progress": 0, "state": "underfunded" } }
+        }
+      }
+    },
+    {
+      "title": "April, viewed in April, as without the snooze (rules §13 Future months: from March it asks for 100.00)",
+      "today": "2027-04-15",
+      "do": [],
+      "expect": {
+        "categories": {
+          "2027-03": { "Fun": { "state": "snoozed" } },
+          "2027-04": { "Fun": { "carry_in": "65.00", "needed": "35.00", "underfunded": "35.00", "progress": 65,
+                                "state": "underfunded" } }
+        }
+      }
+    },
+    {
+      "title": "un-snoozed",
+      "today": "2027-03-15",
+      "do": [{ "op": "snooze", "category": "Fun", "month": "2027-03", "snoozed": false }],
+      "expect": {
+        "categories": {
+          "2027-03": { "Fun": { "needed": "35.00", "underfunded": "35.00", "progress": 65, "state": "underfunded" } }
+        }
+      }
+    },
+    {
+      "title": "snoozed again, with 35.00 assigned in March",
+      "do": [
+        { "op": "snooze", "category": "Fun", "month": "2027-03", "snoozed": true },
+        { "op": "assign", "category": "Fun", "month": "2027-03", "amount": "35.00" }
+      ],
+      "expect": {
+        "months": { "2027-03": { "rta": "1485.00" } },
+        "categories": {
+          "2027-03": { "Fun": { "available": "100.00", "underfunded": "0.00", "progress": 100, "state": "snoozed" } }
+        }
+      }
+    },
+    {
+      "title": "April, viewed in April",
+      "today": "2027-04-15",
+      "do": [],
+      "expect": {
+        "categories": {
+          "2027-04": { "Fun": { "carry_in": "100.00", "needed": "0.00", "underfunded": "0.00", "progress": 100,
+                                "state": "funded" } }
+        }
+      }
+    }
+  ]
+}

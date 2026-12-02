@@ -1,0 +1,15 @@
+{
+  "$comment": "Copy to setup.local.json (gitignored) and fill in; SETUP.md explains each value. Slots 1-4: one per person. A budget with several memberSlots is shared.",
+  "appName": "Every Euro",
+  "workerName": "every-euro",
+  "workersSubdomain": "choose-a-subdomain",
+  "contactEmail": "you@example.org",
+  "supabaseProjectRef": "your-project-ref",
+  "supabasePublishableKey": "sb_publishable_placeholder",
+  "members": [
+    { "slot": 1, "displayName": "Alice", "email": "alice@example.org" }
+  ],
+  "budgets": [
+    { "name": "Alice", "currency": "EUR", "memberSlots": [1], "starterCategories": true }
+  ]
+}

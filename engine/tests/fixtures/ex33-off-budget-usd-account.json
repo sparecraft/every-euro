@@ -1,0 +1,18 @@
+{
+  "example": 33,
+  "title": "Off-budget USD account",
+  "rule": "budget-rules.md §12",
+  "extends": "ex28-usd-start-and-spending",
+  "today": "2027-02-15",
+  "accounts": [{ "name": "USD Brokerage", "kind": "investment", "on_budget": false, "opened_on": "2027-02-03", "currency": "USD" }],
+  "transactions": [
+    { "ref": "start", "account": "USD Brokerage", "date": "2027-02-03", "payee": "Starting Balance", "amount": "1000.00",
+      "kind": "starting_balance" }
+  ],
+  "expect": {
+    "rows": { "start": { "amount_budget": "925.93", "fx_rate": "1.0800", "category": null } },
+    "months": { "2027-02": { "income": "0.00", "rta": "1904.76" } },
+    "accounts": { "USD Brokerage": { "balance_native": "1000.00", "balance_budget": "925.93" } },
+    "net_worth": { "USD Brokerage": { "balance_native": "1000.00", "indicative": "925.93", "unrealised": "0.00" } }
+  }
+}

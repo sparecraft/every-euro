@@ -1,0 +1,18 @@
+{
+  "example": 4,
+  "title": "Overspending (this is Fixture A)",
+  "rule": "budget-rules.md §2",
+  "extends": "fixture-a",
+  "today": "2027-02-15",
+  "expect": {
+    "months": {
+      "2027-01": { "l": "750.00", "a": "1300.00", "rta": "0.00" },
+      "2027-02": { "l": "1520.00", "rta": "1520.00" }
+    },
+    "categories": {
+      "2027-01": { "Eating Out": { "available": "-30.00" } },
+      "2027-02": { "Eating Out": { "carry_in": "0.00", "available": "0.00" } }
+    },
+    "accounts": { "Current": { "balance_budget": "3074.50" } }
+  }
+}
